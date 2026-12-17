@@ -39,7 +39,12 @@
   .col { display:flex; flex-direction:column; gap:12px; }
   @media (min-width:720px) { .wrap { max-width:860px; } .liens { grid-template-columns:1fr 1fr; gap:16px; align-items:start; } .col { gap:14px; } }
   .lien { display:block; text-decoration:none; color:var(--text-primary); background:var(--nuit-2); border:1px solid var(--border-strong); border-radius:16px; padding:15px 20px; text-align:center; transition:border-color .2s, transform .2s; }
-  .lien:hover, .lien:focus-visible { border-color:var(--or); transform:translateY(-2px); outline:none; }
+  .lien { background:linear-gradient(180deg,#2a2240,#1c1730); border-color:rgba(201,168,118,.45); padding:19px 22px; box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+  .lien b { font-size:19.5px; color:var(--or-clair); }
+  .lien small { font-size:14px; }
+  .lien.fort b { color:var(--nuit); }
+  .lien.cadeau b { color:#fff7ea; }
+  .lien:hover, .lien:focus-visible { border-color:var(--or); transform:translateY(-3px); box-shadow:0 12px 26px rgba(0,0,0,.5), 0 0 0 1px var(--or); outline:none; }
   .lien b { display:block; font-family:"Fraunces",serif; font-weight:500; font-size:18px; }
   .lien small { display:block; margin-top:3px; font-size:13.5px; color:var(--text-secondary); }
   .lien.cadeau { position:relative; margin-top:16px; background:linear-gradient(180deg,#b3202d,#8c1722); border:1px solid #d9a441; color:#fff7ea; overflow:visible; }
