@@ -47,16 +47,20 @@
   .lien:hover, .lien:focus-visible { border-color:var(--or); transform:translateY(-3px); box-shadow:0 12px 26px rgba(0,0,0,.5), 0 0 0 1px var(--or); outline:none; }
   .lien b { display:block; font-family:"Fraunces",serif; font-weight:500; font-size:18px; }
   .lien small { display:block; margin-top:3px; font-size:13.5px; color:var(--text-secondary); }
-  .lien.cadeau { position:relative; margin-top:16px; background:linear-gradient(180deg,#b3202d,#8c1722); border:1px solid #d9a441; color:#fff7ea; overflow:visible; }
-  .lien.cadeau::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:34px; transform:translateX(-50%); background:linear-gradient(90deg,#1f6b3f,#2f8f58 50%,#1f6b3f); box-shadow:0 0 0 1px #d9a441 inset; border-radius:0; pointer-events:none; }
-  .lien.cadeau b, .lien.cadeau small { position:relative; z-index:1; display:block; width:fit-content; margin-left:auto; margin-right:auto; background:#9a1a26; padding:2px 12px; border-radius:10px; }
-  .lien.cadeau b { color:#fff7ea; }
-  .lien.cadeau small { color:#f5dcc0; margin-top:6px; }
+  .lien.cadeau { --fond1:#b3202d; --fond2:#8c1722; --fondtxt:#9a1a26; --bord:#d9a441; --txt:#fff7ea; --txt2:#f5dcc0; --ruban1:#1f6b3f; --ruban2:#2f8f58; --noeud:#d9a441; --feuille:#2f8f58;
+    position:relative; margin-top:16px; background:linear-gradient(180deg,var(--fond1),var(--fond2)); border:1px solid var(--bord); color:var(--txt); overflow:visible; }
+  html[data-saison="printemps"] .lien.cadeau { --fond1:#e9a3b8; --fond2:#d77d98; --fondtxt:#d98aa3; --bord:#f6d6a0; --txt:#3b1d2a; --txt2:#5a2e40; --ruban1:#6fae6a; --ruban2:#93c98c; --noeud:#f7d86a; --feuille:#7cb877; }
+  html[data-saison="ete"] .lien.cadeau { --fond1:#2aa7b8; --fond2:#1b7f93; --fondtxt:#1f8b9d; --bord:#f2d9a0; --txt:#fffaf0; --txt2:#e9f6f8; --ruban1:#e8c98a; --ruban2:#f5e2b3; --noeud:#ff8f6b; --feuille:#f5e2b3; }
+  html[data-saison="automne"] .lien.cadeau { --fond1:#c2661f; --fond2:#8f4513; --fondtxt:#a24e15; --bord:#e8b45c; --txt:#fff4e3; --txt2:#f6dcb8; --ruban1:#6b3a1a; --ruban2:#8a5226; --noeud:#e8b45c; --feuille:#b5451b; }
+  .lien.cadeau::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:34px; transform:translateX(-50%); background:linear-gradient(90deg,var(--ruban1),var(--ruban2) 50%,var(--ruban1)); box-shadow:0 0 0 1px var(--bord) inset; pointer-events:none; }
+  .lien.cadeau b, .lien.cadeau small { position:relative; z-index:1; display:block; width:fit-content; margin-left:auto; margin-right:auto; background:var(--fondtxt); padding:2px 12px; border-radius:10px; }
+  .lien.cadeau b { color:var(--txt); }
+  .lien.cadeau small { color:var(--txt2); margin-top:6px; }
   .lien.cadeau::after { content:""; position:absolute; top:-22px; left:50%; width:84px; height:38px; transform:translateX(-50%); background:
-    radial-gradient(circle at 50% 55%,#d9a441 0 7px,transparent 8px),
-    radial-gradient(ellipse at 22% 55%,#2f8f58 0 17px,transparent 18px),
-    radial-gradient(ellipse at 78% 55%,#2f8f58 0 17px,transparent 18px); pointer-events:none; }
-  .lien.cadeau:hover, .lien.cadeau:focus-visible { border-color:#f0c76a; }
+    radial-gradient(circle at 50% 55%,var(--noeud) 0 7px,transparent 8px),
+    radial-gradient(ellipse at 22% 55%,var(--feuille) 0 17px,transparent 18px),
+    radial-gradient(ellipse at 78% 55%,var(--feuille) 0 17px,transparent 18px); pointer-events:none; }
+  .lien.cadeau:hover, .lien.cadeau:focus-visible { border-color:var(--noeud); }
   .lien.fort { background:var(--or); border-color:var(--or); color:var(--nuit); }
   .lien.fort small { color:#3a2f1c; }
   h2 { font-family:"Caveat",cursive; font-size:22px; font-weight:600; color:var(--amethyste-clair); text-align:center; margin:26px 0 2px; }
@@ -78,7 +82,7 @@
 
   <nav class="liens">
     <div class="col">
-    <a target="_blank" rel="noopener" class="lien fort" href="https://app.lachouettecosy.com"><b data-i="appT">L'appli Le Coin Mystique</b><small data-i="appS">7 jours d'essai gratuit, sans carte bancaire</small></a>
+    <a target="_blank" rel="noopener" class="lien fort" href="https://app.lachouettecosy.com"><b data-i="appT">L'appli LE COIN MYSTIQUE</b><small data-i="appS">7 jours d'essai gratuit, sans carte bancaire</small></a>
     <a target="_blank" rel="noopener" class="lien" href="/boutique-numerique.html"><b data-i="numT">La boutique numérique</b><small data-i="numS">Calendrier lunaire, roue de l'année, infographies tarot (PDF à imprimer)</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://la-chouette-cosy.tpopsite.com/"><b data-i="tpopT">La boutique de la chouette</b><small data-i="tpopS">Totes, mugs et objets des 4 maisons</small></a>
     <a target="_blank" rel="noopener" class="lien" href="/festivals.html"><b data-i="festT">Festivals et événements</b><small data-i="festS">Fêtes médiévales, salons du paranormal, fêtes de sorcières</small></a>
@@ -86,7 +90,7 @@
     <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
     </div>
     <div class="col">
-    <a target="_blank" rel="noopener" class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast Le Coin Cosy</b><small data-i="podS">À écouter sous un plaid</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast LE COIN COSY</b><small data-i="podS">À écouter sous un plaid</small></a>
     <a target="_blank" rel="noopener" class="lien cadeau" href="https://open.spotify.com/user/11127514321"><b data-i="splT">Mes playlists cosy sur Spotify</b><small data-i="splS">Pour se concentrer, lire, cuisiner, se détendre</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
     </div>
@@ -103,7 +107,7 @@
   <p class="pied"><a href="/" data-i="site">Voir tout le site</a></p>
 </div>
 <script>
-var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The Coin Mystique app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The Coin Cosy podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",suis:"Find me here too",site:"See the whole site"}};
+var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The COIN MYSTIQUE app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The COIN COSY podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",suis:"Find me here too",site:"See the whole site"}};
 document.querySelectorAll("[data-i]").forEach(function(e){T.fr[e.dataset.i]=e.textContent;});
 function setL(l){try{localStorage.setItem("lang",l);}catch(x){}document.documentElement.lang=l;
  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[l][e.dataset.i];});
