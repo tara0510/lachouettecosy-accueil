@@ -40,6 +40,16 @@
   .lien:hover, .lien:focus-visible { border-color:var(--or); transform:translateY(-2px); outline:none; }
   .lien b { display:block; font-family:"Fraunces",serif; font-weight:500; font-size:18px; }
   .lien small { display:block; margin-top:3px; font-size:13.5px; color:var(--text-secondary); }
+  .lien.cadeau { position:relative; margin-top:16px; background:linear-gradient(180deg,#b3202d,#8c1722); border:1px solid #d9a441; color:#fff7ea; overflow:visible; }
+  .lien.cadeau::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:34px; transform:translateX(-50%); background:linear-gradient(90deg,#1f6b3f,#2f8f58 50%,#1f6b3f); box-shadow:0 0 0 1px #d9a441 inset; border-radius:0; pointer-events:none; }
+  .lien.cadeau b, .lien.cadeau small { position:relative; z-index:1; display:block; width:fit-content; margin-left:auto; margin-right:auto; background:#9a1a26; padding:2px 12px; border-radius:10px; }
+  .lien.cadeau b { color:#fff7ea; }
+  .lien.cadeau small { color:#f5dcc0; margin-top:6px; }
+  .lien.cadeau::after { content:""; position:absolute; top:-22px; left:50%; width:84px; height:38px; transform:translateX(-50%); background:
+    radial-gradient(circle at 50% 55%,#d9a441 0 7px,transparent 8px),
+    radial-gradient(ellipse at 22% 55%,#2f8f58 0 17px,transparent 18px),
+    radial-gradient(ellipse at 78% 55%,#2f8f58 0 17px,transparent 18px); pointer-events:none; }
+  .lien.cadeau:hover, .lien.cadeau:focus-visible { border-color:#f0c76a; }
   .lien.fort { background:var(--or); border-color:var(--or); color:var(--nuit); }
   .lien.fort small { color:#3a2f1c; }
   h2 { font-family:"Caveat",cursive; font-size:22px; font-weight:600; color:var(--amethyste-clair); text-align:center; margin:26px 0 2px; }
@@ -60,16 +70,16 @@
   </header>
 
   <nav class="liens">
-    <a class="lien fort" href="https://app.lachouettecosy.com"><b data-i="appT">L'appli Le Coin Mystique</b><small data-i="appS">7 jours d'essai gratuit, sans carte bancaire</small></a>
-    <a class="lien" href="/boutique-numerique.html"><b data-i="numT">La boutique numérique</b><small data-i="numS">Calendrier lunaire, roue de l'année, infographies tarot (PDF à imprimer)</small></a>
-    <a class="lien" href="https://la-chouette-cosy.tpopsite.com/"><b data-i="tpopT">La boutique de la chouette</b><small data-i="tpopS">Totes, mugs et objets des 4 maisons</small></a>
-    <a class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
-    <a class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast Le Coin Cosy</b><small data-i="podS">À écouter sous un plaid</small></a>
-    <a class="lien" href="https://open.spotify.com/user/11127514321"><b data-i="splT">Mes playlists cosy sur Spotify</b><small data-i="splS">Pour se concentrer, lire, cuisiner, se détendre</small></a>
-    <a class="lien" href="https://www.amazon.fr/dp/B0HF7W517J?tag=lachouettecos-21"><b data-i="ebT">Les ebooks</b><small data-i="ebS">Le Grimoire et Le Coin Spooky</small></a>
-    <a class="lien" href="/festivals.html"><b data-i="festT">Festivals et événements</b><small data-i="festS">Fêtes médiévales, salons du paranormal, fêtes de sorcières</small></a>
-    <a class="lien" href="https://app.lachouettecosy.com/blog"><b data-i="blogT">Le blog</b><small data-i="blogS">Pleines lunes, tarot, rituels</small></a>
-    <a class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
+    <a target="_blank" rel="noopener" class="lien fort" href="https://app.lachouettecosy.com"><b data-i="appT">L'appli Le Coin Mystique</b><small data-i="appS">7 jours d'essai gratuit, sans carte bancaire</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="/boutique-numerique.html"><b data-i="numT">La boutique numérique</b><small data-i="numS">Calendrier lunaire, roue de l'année, infographies tarot (PDF à imprimer)</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://la-chouette-cosy.tpopsite.com/"><b data-i="tpopT">La boutique de la chouette</b><small data-i="tpopS">Totes, mugs et objets des 4 maisons</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast Le Coin Cosy</b><small data-i="podS">À écouter sous un plaid</small></a>
+    <a target="_blank" rel="noopener" class="lien cadeau" href="https://open.spotify.com/user/11127514321"><b data-i="splT">Mes playlists cosy sur Spotify</b><small data-i="splS">Pour se concentrer, lire, cuisiner, se détendre</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://www.amazon.fr/dp/B0HF7W517J?tag=lachouettecos-21"><b data-i="ebT">Les ebooks</b><small data-i="ebS">Le Grimoire et Le Coin Spooky</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="/festivals.html"><b data-i="festT">Festivals et événements</b><small data-i="festS">Fêtes médiévales, salons du paranormal, fêtes de sorcières</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/blog"><b data-i="blogT">Le blog</b><small data-i="blogS">Pleines lunes, tarot, rituels</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
   </nav>
 
   <h2 data-i="suis">Retrouve-moi aussi</h2>
