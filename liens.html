@@ -102,12 +102,12 @@
     <a target="_blank" rel="noopener" class="lien" href="/boutique-numerique.html"><b data-i="numT">La boutique numérique</b><small data-i="numS">Calendrier lunaire, roue de l'année, infographies tarot (PDF à imprimer)</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://la-chouette-cosy.tpopsite.com/"><b data-i="tpopT">La boutique de la chouette</b><small data-i="tpopS">Totes, mugs et objets des 4 maisons</small></a>
     <a target="_blank" rel="noopener" class="lien" href="/festivals.html"><b data-i="festT">Festivals et événements</b><small data-i="festS">Fêtes médiévales, salons du paranormal, fêtes de sorcières</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/blog"><b data-i="blogT">Le blog</b><small data-i="blogS">Pleines lunes, tarot, rituels</small></a>
     </div>
     <div class="col">
     <a target="_blank" rel="noopener" class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast LE COIN COSY</b><small data-i="podS">À écouter sous un plaid</small></a>
     <a target="_blank" rel="noopener" class="lien cadeau" href="https://open.spotify.com/user/11127514321"><b data-i="splT">Mes playlists cosy sur Spotify</b><small data-i="splS">Pour se concentrer, lire, cuisiner, se détendre</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
-    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/blog"><b data-i="blogT">Le blog</b><small data-i="blogS">Pleines lunes, tarot, rituels</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
     </div>
   </nav>
@@ -155,7 +155,7 @@ try{var s=localStorage.getItem("lang");if(s==="en")setL("en");}catch(x){}
   img.width=1000;img.height=500;img.src="/images/decors/"+per+".webp";
   var h=document.querySelector(".hero");
   if(h&&h.parentNode)h.parentNode.insertBefore(img,h.nextSibling);
-  var CH={noel:[1,4,6,2,5,8,7,3,5],hiver:[1,5,2,7,3,6,4,6,4],paques:[1,3,2,4,6,7,5,7,5],printemps:[1,4,2,3,6,5,7,5,3],ete:[1,7,2,5,3,4,6,4,3],automne:[1,3,2,6,5,4,7,5,7],halloween:[1,2,3,5,7,4,6,3,5]};
+  var CH={noel:[1,4,6,2,3,5,8,7,5],hiver:[1,5,2,7,6,3,6,4,4],paques:[1,3,2,4,7,6,7,5,5],printemps:[1,4,2,3,5,6,5,7,3],ete:[1,7,2,5,4,3,4,6,3],automne:[1,3,2,6,5,5,4,7,7],halloween:[1,2,3,5,3,7,4,6,5]};
   document.querySelectorAll(".lien").forEach(function(a,i){
     a.classList.add("avec-elts");
     var n=(CH[per]||CH.noel)[i]||1;
