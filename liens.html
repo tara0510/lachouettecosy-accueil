@@ -24,7 +24,7 @@
     --border:rgba(247,243,237,.08); --border-strong:rgba(247,243,237,.16); }
   * { box-sizing:border-box; }
   html, body { margin:0; background:var(--nuit); color:var(--text-primary); font-family:"Outfit",sans-serif; -webkit-font-smoothing:antialiased; }
-  body { min-height:100vh; }
+  body { min-height:100vh; overflow-x:hidden; }
   .wrap { max-width:520px; margin:0 auto; padding:32px 20px 56px; }
   .haut { display:flex; justify-content:flex-end; margin-bottom:12px; }
   .lang-toggle { display:inline-flex; border:1px solid var(--border-strong); border-radius:999px; overflow:hidden; }
@@ -40,7 +40,8 @@
   @media (min-width:720px) { .wrap { max-width:860px; } .liens { grid-template-columns:1fr 1fr; gap:16px; align-items:start; } .col { gap:14px; } }
   .lien { display:block; text-decoration:none; color:var(--text-primary); background:var(--nuit-2); border:1px solid var(--border-strong); border-radius:16px; padding:15px 20px; text-align:center; transition:border-color .2s, transform .2s; }
   .lien { background:linear-gradient(180deg,#2a2240,#1c1730); border-color:rgba(201,168,118,.45); padding:19px 22px; box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
-  .lien b { font-size:19.5px; color:var(--or-clair); }
+  @font-face { font-family:"Handelson Four"; src:url("/fonts/Handelson-Four.woff2") format("woff2"); font-display:swap; }
+  .lien b { font-family:"Handelson Four","Fraunces",serif; font-weight:400; font-size:21px; color:var(--or-clair); text-transform:uppercase; letter-spacing:.06em; }
   .lien small { font-size:14px; }
   .lien.fort b { color:var(--nuit); }
   .lien.cadeau b { color:#fff7ea; }
@@ -61,6 +62,25 @@
     radial-gradient(ellipse at 22% 55%,var(--feuille) 0 17px,transparent 18px),
     radial-gradient(ellipse at 78% 55%,var(--feuille) 0 17px,transparent 18px); pointer-events:none; }
   .lien.cadeau:hover, .lien.cadeau:focus-visible { border-color:var(--noeud); }
+  /* Décors vivants sur les boutons, selon la période de l'année */
+  .lien { position:relative; }
+  .lien.cadeau { position:relative; }
+  .deco-bande { position:absolute; left:14px; right:14px; bottom:3px; height:20px; overflow:hidden; white-space:nowrap; font-size:14px; line-height:20px; letter-spacing:6px; pointer-events:none; z-index:2; text-align:center; opacity:.95; }
+  .deco-bande span { display:inline-block; transform-origin:50% 100%; animation:balance 3.2s ease-in-out infinite; }
+  .deco-bande span:nth-child(2n) { animation-delay:-1.1s; }
+  .deco-bande span:nth-child(3n) { animation-delay:-2.1s; }
+  .lien.avec-deco { padding-bottom:30px; }
+  .deco-mobile { position:absolute; top:-17px; left:0; font-size:24px; line-height:1; white-space:nowrap; pointer-events:none; z-index:3; animation:traverse 16s linear infinite; }
+  .deco-mobile > span { display:inline-block; animation:rebond 1.1s ease-in-out infinite; }
+  .lien.inverse .deco-mobile { animation-direction:reverse; }
+  .lien.inverse .deco-mobile > span { transform:scaleX(-1); }
+  html[data-periode="halloween"] .deco-mobile { animation-duration:9s; }
+  html[data-periode="halloween"] .deco-mobile > span { animation-duration:.6s; }
+  html[data-periode="ete"] .deco-mobile > span { animation-duration:.5s; }
+  @keyframes traverse { from { left:-12%; } to { left:104%; } }
+  @keyframes rebond { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+  @keyframes balance { 0%,100% { transform:rotate(-7deg); } 50% { transform:rotate(7deg); } }
+  @media (prefers-reduced-motion:reduce) { .deco-mobile, .deco-mobile > span, .deco-bande span { animation:none; } .deco-mobile { left:6px; } }
   .lien.fort { background:var(--or); border-color:var(--or); color:var(--nuit); }
   .lien.fort small { color:#3a2f1c; }
   h2 { font-family:"Caveat",cursive; font-size:22px; font-weight:600; color:var(--amethyste-clair); text-align:center; margin:26px 0 2px; }
@@ -114,6 +134,47 @@ function setL(l){try{localStorage.setItem("lang",l);}catch(x){}document.document
  document.querySelectorAll(".lang-toggle button").forEach(function(b){b.classList.toggle("actif",b.dataset.l===l);});}
 document.querySelectorAll(".lang-toggle button").forEach(function(b){b.onclick=function(){setL(b.dataset.l);};});
 try{var s=localStorage.getItem("lang");if(s==="en")setL("en");}catch(x){}
+</script>
+<script>
+(function(){
+  var DECORS={
+    noel:{bande:["❄️","🎄","⛄","🎁","❄️","🎄","⛄","🎁","❄️","🎄","⛄","🎁"],mobile:"🛷🎅🦌🦌"},
+    hiver:{bande:["❄️","⛄","❄️","🧣","❄️","⛄","❄️","🧣","❄️","⛄","❄️","🧣"],mobile:"🐧"},
+    paques:{bande:["🌷","🥚","🌼","🥚","🌷","🥚","🌼","🥚","🌷","🥚","🌼","🥚"],mobile:"🐰🥚"},
+    printemps:{bande:["🌱","🌷","🌱","🌼","🌱","🌸","🌱","🌷","🌱","🌼","🌱","🌸"],mobile:"🦋"},
+    ete:{bande:["🌊","🐚","🌊","🦀","🌊","🐚","🌊","🦀","🌊","🐚","🌊","🦀"],mobile:"🦀"},
+    automne:{bande:["🍂","🍁","🍄","🍂","🍁","🌰","🍂","🍁","🍄","🍂","🍁","🌰"],mobile:"🦔"},
+    halloween:{bande:["🎃","🕸️","🎃","🦇","🎃","🕸️","🎃","🦇","🎃","🕸️","🎃","🦇"],mobile:"🦇👻"}
+  };
+  function paques(a){var b=a%19,c=Math.floor(a/100),d=a%100,e=Math.floor(c/4),f=c%4,g=Math.floor((c+8)/25),h=Math.floor((c-g+1)/3),i=(19*b+c-e-h+15)%30,k=Math.floor(d/4),l=d%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((b+11*i+22*m)/451),mois=Math.floor((i+m-7*n+114)/31),jour=((i+m-7*n+114)%31)+1;return new Date(a,mois-1,jour);}
+  function saison(m){return m>=2&&m<=4?"printemps":m>=5&&m<=7?"ete":m>=8&&m<=10?"automne":"hiver";}
+  function periode(){
+    var f=new URLSearchParams(location.search).get("periode");
+    if(f&&DECORS[f])return f;
+    var n=new Date(),m=n.getMonth(),j=n.getDate(),t=new Date(n.getFullYear(),m,j);
+    if((m===11)||(m===0&&j<=6))return "noel";
+    var p=paques(n.getFullYear()),deb=new Date(p.getTime()-7*864e5),fin=new Date(p.getTime()+864e5);
+    if(t>=deb&&t<=fin)return "paques";
+    if((m===9&&j>=18)||(m===10&&j===1))return "halloween";
+    return saison(m);
+  }
+  var per=periode();
+  document.documentElement.setAttribute("data-periode",per);
+  var forcee=new URLSearchParams(location.search).get("periode");
+  if(forcee){var sm={noel:"hiver",paques:"printemps",halloween:"automne"};document.documentElement.setAttribute("data-saison",sm[per]||per);}
+  var d=DECORS[per];
+  document.querySelectorAll(".lien").forEach(function(a,i){
+    a.classList.add("avec-deco");
+    var b=document.createElement("div");b.className="deco-bande";b.setAttribute("aria-hidden","true");
+    d.bande.forEach(function(x){var s=document.createElement("span");s.textContent=x;b.appendChild(s);});
+    a.appendChild(b);
+    if(a.classList.contains("fort")||a.classList.contains("cadeau")){
+      var m=document.createElement("div");m.className="deco-mobile";m.setAttribute("aria-hidden","true");
+      var s=document.createElement("span");s.textContent=d.mobile;m.appendChild(s);a.appendChild(m);
+      if(a.classList.contains("cadeau"))a.classList.add("inverse");
+    }
+  });
+})();
 </script>
 <script src="/saisons.js" defer></script>
 </body>
