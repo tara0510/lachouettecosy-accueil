@@ -33,7 +33,7 @@
   .hero { text-align:center; margin-bottom:28px; }
   .badge { width:112px; height:112px; border-radius:50%; overflow:hidden; border:3px solid var(--border-strong); margin:0 auto 14px; box-shadow:0 12px 40px rgba(0,0,0,.45); }
   .badge img { width:100%; height:100%; object-fit:cover; display:block; }
-  h1 { font-family:"Fraunces",serif; font-weight:500; font-size:28px; margin:0 0 6px; }
+  h1 { font-family:"Fraunces",serif; font-weight:500; font-size:38px; margin:0 0 6px; }
   .tag { font-family:"Caveat",cursive; font-size:23px; color:var(--or-clair); margin:0; }
   .liens { display:grid; grid-template-columns:1fr; gap:12px; }
   .col { display:flex; flex-direction:column; gap:12px; }
@@ -49,7 +49,7 @@
   .lien b { display:block; font-family:"Fraunces",serif; font-weight:500; font-size:18px; }
   .lien small { display:block; margin-top:3px; font-size:13.5px; color:var(--text-secondary); }
   .lien.cadeau { --fond1:#b3202d; --fond2:#8c1722; --fondtxt:#9a1a26; --bord:#d9a441; --txt:#fff7ea; --txt2:#f5dcc0; --ruban1:#1f6b3f; --ruban2:#2f8f58; --noeud:#d9a441; --feuille:#2f8f58;
-    position:relative; margin-top:16px; background:linear-gradient(180deg,var(--fond1),var(--fond2)); border:1px solid var(--bord); color:var(--txt); overflow:visible; }
+    position:relative; margin-top:8px; background:linear-gradient(180deg,var(--fond1),var(--fond2)); border:1px solid var(--bord); color:var(--txt); overflow:visible; }
   html[data-saison="printemps"] .lien.cadeau { --fond1:#e9a3b8; --fond2:#d77d98; --fondtxt:#d98aa3; --bord:#f6d6a0; --txt:#3b1d2a; --txt2:#5a2e40; --ruban1:#6fae6a; --ruban2:#93c98c; --noeud:#f7d86a; --feuille:#7cb877; }
   html[data-saison="ete"] .lien.cadeau { --fond1:#2aa7b8; --fond2:#1b7f93; --fondtxt:#1f8b9d; --bord:#f2d9a0; --txt:#fffaf0; --txt2:#e9f6f8; --ruban1:#e8c98a; --ruban2:#f5e2b3; --noeud:#ff8f6b; --feuille:#f5e2b3; }
   html[data-saison="automne"] .lien.cadeau { --fond1:#c2661f; --fond2:#8f4513; --fondtxt:#a24e15; --bord:#e8b45c; --txt:#fff4e3; --txt2:#f6dcb8; --ruban1:#6b3a1a; --ruban2:#8a5226; --noeud:#e8b45c; --feuille:#b5451b; }
@@ -67,15 +67,14 @@
   .decor-saison { display:block; margin:-6px auto 14px; width:100%; max-width:520px; height:auto; pointer-events:none; animation:flotte 6s ease-in-out infinite; }
   @keyframes flotte { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
   @media (prefers-reduced-motion:reduce) { .decor-saison { animation:none; } }
-  /* Petits éléments illustrés sur les coins des boutons */
+  /* Un élément illustré par bouton */
   .lien { position:relative; }
-  .lien.avec-elts { padding-left:78px; padding-right:78px; }
-  .elt { position:absolute; bottom:8px; height:44px; width:auto; pointer-events:none; transform-origin:50% 100%; animation:balance 5s ease-in-out infinite; z-index:2; }
+  .lien.avec-elts { padding-left:88px; padding-right:88px; }
+  .elt { position:absolute; bottom:50%; transform:translateY(50%); height:66px; width:auto; max-width:76px; object-fit:contain; pointer-events:none; animation:balance 5s ease-in-out infinite; z-index:2; }
   .elt.g { left:12px; } .elt.d { right:12px; }
-  .elt.grand { height:54px; bottom:6px; }
-  .elt.retard { animation-delay:-2.2s; }
-  @keyframes balance { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
-  @media (max-width:560px) { .lien.avec-elts { padding-left:62px; padding-right:62px; } .elt { height:38px; } .elt.grand { height:46px; } .elt.g { left:8px; } .elt.d { right:8px; } }
+  .elt.grand { height:76px; }
+  @keyframes balance { 0%,100% { transform:translateY(50%) rotate(-4deg); } 50% { transform:translateY(50%) rotate(4deg); } }
+  @media (max-width:560px) { .lien.avec-elts { padding-left:66px; padding-right:66px; } .elt { height:50px; max-width:58px; } .elt.grand { height:58px; } h1 { font-size:34px; } .elt.g { left:8px; } .elt.d { right:8px; } }
   @media (prefers-reduced-motion:reduce) { .elt { animation:none; } }
   .lien.fort { background:var(--or); border-color:var(--or); color:var(--nuit); }
   .lien.fort small { color:#3a2f1c; }
@@ -103,13 +102,13 @@
     <a target="_blank" rel="noopener" class="lien" href="/boutique-numerique.html"><b data-i="numT">La boutique numérique</b><small data-i="numS">Calendrier lunaire, roue de l'année, infographies tarot (PDF à imprimer)</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://la-chouette-cosy.tpopsite.com/"><b data-i="tpopT">La boutique de la chouette</b><small data-i="tpopS">Totes, mugs et objets des 4 maisons</small></a>
     <a target="_blank" rel="noopener" class="lien" href="/festivals.html"><b data-i="festT">Festivals et événements</b><small data-i="festS">Fêtes médiévales, salons du paranormal, fêtes de sorcières</small></a>
-    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/blog"><b data-i="blogT">Le blog</b><small data-i="blogS">Pleines lunes, tarot, rituels</small></a>
-    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
     </div>
     <div class="col">
     <a target="_blank" rel="noopener" class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast LE COIN COSY</b><small data-i="podS">À écouter sous un plaid</small></a>
     <a target="_blank" rel="noopener" class="lien cadeau" href="https://open.spotify.com/user/11127514321"><b data-i="splT">Mes playlists cosy sur Spotify</b><small data-i="splS">Pour se concentrer, lire, cuisiner, se détendre</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/blog"><b data-i="blogT">Le blog</b><small data-i="blogS">Pleines lunes, tarot, rituels</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
     </div>
   </nav>
 
@@ -156,16 +155,13 @@ try{var s=localStorage.getItem("lang");if(s==="en")setL("en");}catch(x){}
   img.width=1000;img.height=500;img.src="/images/decors/"+per+".webp";
   var h=document.querySelector(".hero");
   if(h&&h.parentNode)h.parentNode.insertBefore(img,h.nextSibling);
-  var NB={noel:8,hiver:7,paques:7,printemps:7,ete:7,automne:7,halloween:7},EXC={noel:[8],hiver:[7],ete:[6]};
-  var ids=[];for(var q=2;q<=NB[per];q++){if((EXC[per]||[]).indexOf(q)<0)ids.push(q);}
+  var CH={noel:[1,4,6,2,5,8,7,3,5],hiver:[1,5,2,7,3,6,4,6,4],paques:[1,3,2,4,6,7,5,7,5],printemps:[1,4,2,3,6,5,7,5,3],ete:[1,7,2,5,3,4,6,4,3],automne:[1,3,2,6,5,4,7,5,7],halloween:[1,2,3,5,7,4,6,3,5]};
   document.querySelectorAll(".lien").forEach(function(a,i){
     a.classList.add("avec-elts");
-    var cote=[["g",ids[(i*2)%ids.length]],["d",ids[(i*2+1)%ids.length]]];
-    if(i===0)cote[1]=["d",1];
-    cote.forEach(function(c,k){
-      var e=document.createElement("img");e.src="/images/elts/"+per+"-"+c[1]+".webp";e.alt="";e.setAttribute("aria-hidden","true");e.loading="lazy";
-      e.className="elt "+c[0]+(c[1]===1?" grand":"")+(k?" retard":"");a.appendChild(e);
-    });
+    var n=(CH[per]||CH.noel)[i]||1;
+    var cote=(window.innerWidth<720)?(i%2?"d":"g"):(a.parentNode.classList.contains("col")&&a.parentNode.nextElementSibling?"g":"d");
+    var e=document.createElement("img");e.src="/images/elts/"+per+"-"+n+".webp";e.alt="";e.setAttribute("aria-hidden","true");e.loading="lazy";
+    e.className="elt "+cote+(n===1?" grand":"");a.appendChild(e);
   });
 })();
 </script>
