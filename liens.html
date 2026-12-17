@@ -67,6 +67,16 @@
   .decor-saison { display:block; margin:-6px auto 14px; width:100%; max-width:520px; height:auto; pointer-events:none; animation:flotte 6s ease-in-out infinite; }
   @keyframes flotte { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
   @media (prefers-reduced-motion:reduce) { .decor-saison { animation:none; } }
+  /* Petits éléments illustrés sur les coins des boutons */
+  .lien { position:relative; }
+  .lien.avec-elts { padding-left:78px; padding-right:78px; }
+  .elt { position:absolute; bottom:8px; height:44px; width:auto; pointer-events:none; transform-origin:50% 100%; animation:balance 5s ease-in-out infinite; z-index:2; }
+  .elt.g { left:12px; } .elt.d { right:12px; }
+  .elt.grand { height:54px; bottom:6px; }
+  .elt.retard { animation-delay:-2.2s; }
+  @keyframes balance { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
+  @media (max-width:560px) { .lien.avec-elts { padding-left:62px; padding-right:62px; } .elt { height:38px; } .elt.grand { height:46px; } .elt.g { left:8px; } .elt.d { right:8px; } }
+  @media (prefers-reduced-motion:reduce) { .elt { animation:none; } }
   .lien.fort { background:var(--or); border-color:var(--or); color:var(--nuit); }
   .lien.fort small { color:#3a2f1c; }
   h2 { font-family:"Caveat",cursive; font-size:22px; font-weight:600; color:var(--amethyste-clair); text-align:center; margin:26px 0 2px; }
@@ -146,6 +156,17 @@ try{var s=localStorage.getItem("lang");if(s==="en")setL("en");}catch(x){}
   img.width=1000;img.height=500;img.src="/images/decors/"+per+".webp";
   var h=document.querySelector(".hero");
   if(h&&h.parentNode)h.parentNode.insertBefore(img,h.nextSibling);
+  var NB={noel:8,hiver:7,paques:7,printemps:7,ete:7,automne:7,halloween:7},EXC={noel:[8],hiver:[7],ete:[6]};
+  var ids=[];for(var q=2;q<=NB[per];q++){if((EXC[per]||[]).indexOf(q)<0)ids.push(q);}
+  document.querySelectorAll(".lien").forEach(function(a,i){
+    a.classList.add("avec-elts");
+    var cote=[["g",ids[(i*2)%ids.length]],["d",ids[(i*2+1)%ids.length]]];
+    if(i===0)cote[1]=["d",1];
+    cote.forEach(function(c,k){
+      var e=document.createElement("img");e.src="/images/elts/"+per+"-"+c[1]+".webp";e.alt="";e.setAttribute("aria-hidden","true");e.loading="lazy";
+      e.className="elt "+c[0]+(c[1]===1?" grand":"")+(k?" retard":"");a.appendChild(e);
+    });
+  });
 })();
 </script>
 <script src="/saisons.js" defer></script>
