@@ -35,7 +35,9 @@
   .badge img { width:100%; height:100%; object-fit:cover; display:block; }
   h1 { font-family:"Fraunces",serif; font-weight:500; font-size:28px; margin:0 0 6px; }
   .tag { font-family:"Caveat",cursive; font-size:23px; color:var(--or-clair); margin:0; }
-  .liens { display:flex; flex-direction:column; gap:12px; }
+  .liens { display:grid; grid-template-columns:1fr; gap:12px; }
+  .col { display:flex; flex-direction:column; gap:12px; }
+  @media (min-width:720px) { .wrap { max-width:860px; } .liens { grid-template-columns:1fr 1fr; gap:16px; align-items:start; } .col { gap:14px; } }
   .lien { display:block; text-decoration:none; color:var(--text-primary); background:var(--nuit-2); border:1px solid var(--border-strong); border-radius:16px; padding:15px 20px; text-align:center; transition:border-color .2s, transform .2s; }
   .lien:hover, .lien:focus-visible { border-color:var(--or); transform:translateY(-2px); outline:none; }
   .lien b { display:block; font-family:"Fraunces",serif; font-weight:500; font-size:18px; }
@@ -70,16 +72,19 @@
   </header>
 
   <nav class="liens">
+    <div class="col">
     <a target="_blank" rel="noopener" class="lien fort" href="https://app.lachouettecosy.com"><b data-i="appT">L'appli Le Coin Mystique</b><small data-i="appS">7 jours d'essai gratuit, sans carte bancaire</small></a>
     <a target="_blank" rel="noopener" class="lien" href="/boutique-numerique.html"><b data-i="numT">La boutique numérique</b><small data-i="numS">Calendrier lunaire, roue de l'année, infographies tarot (PDF à imprimer)</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://la-chouette-cosy.tpopsite.com/"><b data-i="tpopT">La boutique de la chouette</b><small data-i="tpopS">Totes, mugs et objets des 4 maisons</small></a>
-    <a target="_blank" rel="noopener" class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
-    <a target="_blank" rel="noopener" class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast Le Coin Cosy</b><small data-i="podS">À écouter sous un plaid</small></a>
-    <a target="_blank" rel="noopener" class="lien cadeau" href="https://open.spotify.com/user/11127514321"><b data-i="splT">Mes playlists cosy sur Spotify</b><small data-i="splS">Pour se concentrer, lire, cuisiner, se détendre</small></a>
-    <a target="_blank" rel="noopener" class="lien" href="https://www.amazon.fr/dp/B0HF7W517J?tag=lachouettecos-21"><b data-i="ebT">Les ebooks</b><small data-i="ebS">Le Grimoire et Le Coin Spooky</small></a>
     <a target="_blank" rel="noopener" class="lien" href="/festivals.html"><b data-i="festT">Festivals et événements</b><small data-i="festS">Fêtes médiévales, salons du paranormal, fêtes de sorcières</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/blog"><b data-i="blogT">Le blog</b><small data-i="blogS">Pleines lunes, tarot, rituels</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
+    </div>
+    <div class="col">
+    <a target="_blank" rel="noopener" class="lien" href="https://podcasts.apple.com/us/podcast/le-coin-cosy/id1807794277"><b data-i="podT">Le podcast Le Coin Cosy</b><small data-i="podS">À écouter sous un plaid</small></a>
+    <a target="_blank" rel="noopener" class="lien cadeau" href="https://open.spotify.com/user/11127514321"><b data-i="splT">Mes playlists cosy sur Spotify</b><small data-i="splS">Pour se concentrer, lire, cuisiner, se détendre</small></a>
+    <a target="_blank" rel="noopener" class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
+    </div>
   </nav>
 
   <h2 data-i="suis">Retrouve-moi aussi</h2>
@@ -93,7 +98,7 @@
   <p class="pied"><a href="/" data-i="site">Voir tout le site</a></p>
 </div>
 <script>
-var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The Coin Mystique app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The Coin Cosy podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",ebT:"The ebooks",ebS:"The Grimoire and The Spooky Corner",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",suis:"Find me here too",site:"See the whole site"}};
+var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The Coin Mystique app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The Coin Cosy podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",suis:"Find me here too",site:"See the whole site"}};
 document.querySelectorAll("[data-i]").forEach(function(e){T.fr[e.dataset.i]=e.textContent;});
 function setL(l){try{localStorage.setItem("lang",l);}catch(x){}document.documentElement.lang=l;
  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[l][e.dataset.i];});
