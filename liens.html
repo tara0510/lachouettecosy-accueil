@@ -38,6 +38,24 @@
   .liens { display:grid; grid-template-columns:1fr; gap:12px; }
   .col { display:flex; flex-direction:column; gap:12px; }
   @media (min-width:720px) { .wrap { max-width:860px; } .liens { grid-template-columns:1fr 1fr; gap:16px; align-items:start; } .col { gap:14px; } }
+  .lec { display:none; background:linear-gradient(180deg,#2a2240,#1c1730); border:1px solid rgba(201,168,118,.45); border-radius:16px; padding:18px 18px 14px; box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+  .col-lec { display:none; }
+  .liens.avec-lecteur .col-lec { display:flex; }
+  .liens.avec-lecteur .lec { display:block; }
+  .lec h3 { margin:0; text-align:center; font:700 22px "Outfit",sans-serif; color:var(--or-clair); text-transform:uppercase; letter-spacing:.06em; }
+  .lec .lec-sous { margin:3px 0 14px; text-align:center; font-size:13.5px; color:var(--text-secondary); }
+  .lec-vedette { display:flex; gap:12px; align-items:center; }
+  .lec-vedette img { width:84px; height:84px; flex:none; border-radius:12px; object-fit:cover; background:#2a2036; }
+  .lec-vedette b { display:block; font:500 16px/1.25 "Fraunces",serif; color:var(--text-primary); }
+  .lec-vedette span { font-size:12.5px; color:var(--text-muted); }
+  .lec audio { display:block; width:100%; height:40px; margin:12px 0 10px; color-scheme:dark; }
+  .lec ul { list-style:none; margin:0; padding:0; max-height:260px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; scrollbar-width:thin; scrollbar-color:rgba(222,199,154,.4) transparent; }
+  .lec li button { display:block; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--border); color:var(--text-primary); font:500 14px/1.3 "Outfit",sans-serif; padding:10px 12px; cursor:pointer; }
+  .lec li:last-child button { border-bottom:0; }
+  .lec li button small { display:block; margin-top:2px; font-size:12px; color:var(--text-muted); }
+  .lec li button:hover, .lec li button:focus-visible, .lec li button.actif { background:rgba(201,168,118,.14); outline:none; }
+  @media (min-width:720px) { .liens.avec-lecteur .col-lec { grid-column:1 / -1; } }
+  @media (min-width:1040px) { .wrap.large { max-width:1180px; } .liens.avec-lecteur { grid-template-columns:1fr 1fr 1fr; } .liens.avec-lecteur .col-lec { grid-column:auto; } }
   .lien { display:block; text-decoration:none; color:var(--text-primary); background:var(--nuit-2); border:1px solid var(--border-strong); border-radius:16px; padding:15px 20px; text-align:center; transition:border-color .2s, transform .2s; }
   .lien { background:linear-gradient(180deg,#2a2240,#1c1730); border-color:rgba(201,168,118,.45); padding:19px 22px; box-shadow:0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
   @font-face { font-family:"Handelson Four"; src:url("/fonts/Handelson-Four.woff2") format("woff2"); font-display:swap; }
@@ -88,7 +106,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap large">
   <div class="haut"><div class="lang-toggle"><button type="button" data-l="fr" class="actif">FR</button><button type="button" data-l="en">EN</button></div></div>
   <header class="hero">
     <div class="badge"><img src="/images/logo-rond.png" alt="La chouette cosy" width="112" height="112"></div>
@@ -110,6 +128,12 @@
     <a target="_blank" rel="noopener" class="lien" href="https://www.youtube.com/watch?v=fGVC7wqNB7w&t=15s"><b data-i="liveT">Le live de présentation de l'appli</b><small data-i="liveS">Avec Nolwenn : on découvre l'appli ensemble</small></a>
     <a target="_blank" rel="noopener" class="lien" href="https://app.lachouettecosy.com/guide"><b data-i="guideT">Les guides</b><small data-i="guideS">Pierres, plantes, huiles essentielles, runes</small></a>
     </div>
+    <div class="col col-lec">
+    <section class="lec" id="lec" aria-labelledby="lec-t"><h3 id="lec-t" data-i="chdT">Derrière le chaudron</h3><p class="lec-sous" data-i="chdS">Les interviews du podcast, à écouter ici</p>
+    <div class="lec-vedette"><img id="lec-img" alt="" width="84" height="84"><div><b id="lec-titre"></b><span id="lec-date"></span></div></div>
+    <audio id="lec-audio" controls preload="none"></audio>
+    <ul id="lec-liste"></ul></section>
+    </div>
   </nav>
 
   <h2 data-i="suis">Retrouve-moi aussi</h2>
@@ -123,7 +147,7 @@
   <p class="pied"><a href="/" data-i="site">Voir tout le site</a></p>
 </div>
 <script>
-var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The COIN MYSTIQUE app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The COIN COSY podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",suis:"Find me here too",site:"See the whole site"}};
+var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The COIN MYSTIQUE app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The COIN COSY podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",chdT:"Behind the cauldron",chdS:"The podcast interviews, right here",suis:"Find me here too",site:"See the whole site"}};
 document.querySelectorAll("[data-i]").forEach(function(e){T.fr[e.dataset.i]=e.textContent;});
 function setL(l){try{localStorage.setItem("lang",l);}catch(x){}document.documentElement.lang=l;
  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[l][e.dataset.i];});
@@ -159,10 +183,42 @@ try{var s=localStorage.getItem("lang");if(s==="en")setL("en");}catch(x){}
   document.querySelectorAll(".lien").forEach(function(a,i){
     a.classList.add("avec-elts");
     var n=(CH[per]||CH.noel)[i]||1;
-    var cote=(window.innerWidth<720)?(i%2?"d":"g"):(a.parentNode.classList.contains("col")&&a.parentNode.nextElementSibling?"g":"d");
+    var cote=(window.innerWidth<720)?(i%2?"d":"g"):(a.parentNode.classList.contains("col")&&!a.parentNode.previousElementSibling?"g":"d");
     var e=document.createElement("img");e.src="/images/elts/"+per+"-"+n+".webp";e.alt="";e.setAttribute("aria-hidden","true");e.loading="lazy";
     e.className="elt "+cote+(n===1?" grand":"");a.appendChild(e);
   });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector(".liens"),liste=document.getElementById("lec-liste"),audio=document.getElementById("lec-audio");
+  function date(iso){var l=document.documentElement.lang==="en"?"en-GB":"fr-FR";return new Date(iso).toLocaleDateString(l,{day:"numeric",month:"long",year:"numeric"});}
+  function choisir(e,lancer){
+    document.getElementById("lec-img").src=e.image;
+    document.getElementById("lec-titre").textContent=e.titre;
+    document.getElementById("lec-date").textContent=date(e.date);
+    audio.src=e.audio;
+    liste.querySelectorAll("button").forEach(function(b){b.classList.toggle("actif",b.dataset.id==e.id);});
+    if(lancer)audio.play();
+  }
+  var nom="lecRappel"+Date.now(),b=document.createElement("script"),fin=setTimeout(function(){},9000);
+  window[nom]=function(d){
+    clearTimeout(fin);
+    var eps=(d.results||[]).filter(function(x){return x.wrapperType==="podcastEpisode"&&typeof x.episodeUrl==="string"&&x.episodeUrl.indexOf("https://")===0&&/^\[\s*derri[eè]re le chaudron/i.test(x.trackName);})
+      .map(function(x){return{id:x.trackId,titre:x.trackName.replace(/^\[\s*derri[eè]re le chaudron\s*(#\d+)?\s*\]\s*[-–—:]?\s*/i,function(m,n){return n?n+" · ":"";}),date:x.releaseDate,audio:x.episodeUrl,image:x.artworkUrl600||x.artworkUrl160||""};})
+      .sort(function(a,c){return new Date(c.date)-new Date(a.date);});
+    if(!eps.length)return;
+    eps.forEach(function(e){
+      var li=document.createElement("li"),bt=document.createElement("button"),sm=document.createElement("small");
+      bt.type="button";bt.dataset.id=e.id;bt.textContent=e.titre;sm.textContent=date(e.date);bt.appendChild(sm);
+      bt.onclick=function(){choisir(e,true);};li.appendChild(bt);liste.appendChild(li);
+    });
+    choisir(eps[0],false);
+    nav.classList.add("avec-lecteur");
+  };
+  b.onerror=function(){};
+  b.src="https://itunes.apple.com/lookup?id=1807794277&media=podcast&entity=podcastEpisode&limit=200&country=fr&callback="+nom;
+  document.head.appendChild(b);
 })();
 </script>
 <script src="/saisons.js" defer></script>
