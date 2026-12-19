@@ -42,17 +42,17 @@
   .col-lec { display:none; }
   .liens.avec-lecteur .col-lec { display:flex; }
   .liens.avec-lecteur .lec { display:block; }
-  .lec h3 { margin:0; text-align:center; font:700 22px "Outfit",sans-serif; color:var(--or-clair); text-transform:uppercase; letter-spacing:.06em; }
+  .lec h3 { margin:0; text-align:center; font-family:"Handelson Four","Fraunces",serif; font-weight:400; font-size:25px; color:var(--or-clair); text-transform:uppercase; letter-spacing:.06em; }
   .lec .lec-sous { margin:3px 0 14px; text-align:center; font-size:13.5px; color:var(--text-secondary); }
   .lec-vedette { display:flex; gap:12px; align-items:center; }
   .lec-vedette img { width:84px; height:84px; flex:none; border-radius:12px; object-fit:cover; background:#2a2036; }
-  .lec-vedette b { display:block; font:500 16px/1.25 "Fraunces",serif; color:var(--text-primary); }
+  .lec-vedette b { display:block; font:400 18px/1.25 "Handelson Four","Fraunces",serif; letter-spacing:.04em; color:var(--text-primary); }
   .lec-vedette span { font-size:12.5px; color:var(--text-muted); }
   .lec audio { display:block; width:100%; height:40px; margin:12px 0 10px; color-scheme:dark; }
   .lec ul { list-style:none; margin:0; padding:0; max-height:260px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; scrollbar-width:thin; scrollbar-color:rgba(222,199,154,.4) transparent; }
-  .lec li button { display:block; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--border); color:var(--text-primary); font:500 14px/1.3 "Outfit",sans-serif; padding:10px 12px; cursor:pointer; }
+  .lec li button { display:block; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--border); color:var(--text-primary); font:400 16px/1.3 "Handelson Four","Fraunces",serif; letter-spacing:.04em; padding:10px 12px; cursor:pointer; }
   .lec li:last-child button { border-bottom:0; }
-  .lec li button small { display:block; margin-top:2px; font-size:12px; color:var(--text-muted); }
+  .lec li button small { display:block; margin-top:3px; font:400 12.5px "Outfit",sans-serif; letter-spacing:0; color:var(--text-muted); }
   .lec li button:hover, .lec li button:focus-visible, .lec li button.actif { background:rgba(201,168,118,.14); outline:none; }
   @media (min-width:720px) { .liens.avec-lecteur .col-lec { grid-column:1 / -1; } }
   @media (min-width:1040px) { .wrap.large { max-width:1180px; } .liens.avec-lecteur { grid-template-columns:1fr 1fr 1fr; } .liens.avec-lecteur .col-lec { grid-column:auto; } }
