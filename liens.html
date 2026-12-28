@@ -100,6 +100,7 @@
   .reseaux { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 16px; margin-top:28px; }
   .reseaux a { color:var(--text-muted); font-size:14px; text-decoration:none; }
   .reseaux a:hover { color:var(--or-clair); }
+  .reseaux.fiches { margin-top:10px; }
   .pied { text-align:center; margin-top:28px; font-size:13px; }
   .pied a { color:var(--text-muted); }
   .liens .lien b { font-family:"Handelson Four","Fraunces",serif; font-weight:400; text-transform:uppercase; letter-spacing:.06em; }
@@ -137,6 +138,17 @@
     </div>
   </nav>
 
+  <h2 data-i="fichesT">Dans mon grimoire</h2>
+  <div class="reseaux fiches">
+    <a href="https://app.lachouettecosy.com/guide/huiles-essentielles/he-tea-tree" data-i="fi_he_tea_tree">Tea tree</a>
+    <a href="https://app.lachouettecosy.com/guide/huiles-essentielles/he-lavande-vraie" data-i="fi_he_lavande_vraie">Lavande vraie</a>
+    <a href="https://app.lachouettecosy.com/guide/pierres/p-amethyste" data-i="fi_p_amethyste">Améthyste</a>
+    <a href="https://app.lachouettecosy.com/guide/pierres/p-oeil-de-tigre" data-i="fi_p_oeil_de_tigre">Œil de tigre</a>
+    <a href="https://app.lachouettecosy.com/guide/herbier/basilic" data-i="fi_basilic">Basilic</a>
+    <a href="https://app.lachouettecosy.com/guide/herbier/prele-des-champs" data-i="fi_prele_des_champs">Prêle des champs</a>
+    <a href="https://app.lachouettecosy.com/guide/runes/berkano" data-i="fi_berkano">Rune Berkano</a>
+    <a href="https://app.lachouettecosy.com/guide/runes/dagaz" data-i="fi_dagaz">Rune Dagaz</a>
+  </div>
   <h2 data-i="suis">Retrouve-moi aussi</h2>
   <div class="reseaux">
     <a href="https://www.instagram.com/lachouettecosy/">Instagram</a>
@@ -148,7 +160,7 @@
   <p class="pied"><a href="/" data-i="site">Voir tout le site</a></p>
 </div>
 <script>
-var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The COIN MYSTIQUE app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",etsyT:"The Etsy shop",etsyS:"Moon calendar, wheel of the year, full moon journal, coloring pages, stickers",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The COIN COSY podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",chdT:"Behind the cauldron",chdS:"The podcast interviews, right here",suis:"Find me here too",site:"See the whole site"}};
+var T={fr:{},en:{tag:"Your daily dose of gentle witchcraft, under a blanket",appT:"The COIN MYSTIQUE app",appS:"7-day free trial, no credit card",numT:"The digital shop",numS:"Moon calendar, wheel of the year, tarot infographics (printable PDFs)",etsyT:"The Etsy shop",etsyS:"Moon calendar, wheel of the year, full moon journal, coloring pages, stickers",tpopT:"The owl's shop",tpopS:"Totes, mugs and items from the 4 houses",liveT:"The app presentation live",liveS:"With Nolwenn: discovering the app together",podT:"The COIN COSY podcast",podS:"Best listened to under a blanket",splT:"My cosy playlists on Spotify",splS:"To focus, read, cook and unwind",blogT:"The blog",blogS:"Full moons, tarot, rituals",festT:"Festivals and events",festS:"Medieval fairs, paranormal shows, witch festivals",guideT:"The guides",guideS:"Stones, plants, essential oils, runes",chdT:"Behind the cauldron",chdS:"The podcast interviews, right here",suis:"Find me here too",site:"See the whole site",fichesT:"In my grimoire",fi_he_tea_tree:"Tea tree",fi_he_lavande_vraie:"True lavender",fi_p_amethyste:"Amethyst",fi_p_oeil_de_tigre:"Tiger's eye",fi_basilic:"Basil",fi_prele_des_champs:"Field horsetail",fi_berkano:"Berkano rune",fi_dagaz:"Dagaz rune"}};
 document.querySelectorAll("[data-i]").forEach(function(e){T.fr[e.dataset.i]=e.textContent;});
 function setL(l){try{localStorage.setItem("lang",l);}catch(x){}document.documentElement.lang=l;
  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[l][e.dataset.i];});

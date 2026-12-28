@@ -153,3 +153,7 @@ a:hover>.porte .etin,.porte:hover .etin{animation-duration:1.3s}
 .bloc-large .scotch{left:calc(50% - 55px)!important}
 .contact-duo{margin-bottom:26px}
 .contact-duo img{aspect-ratio:4/3;object-fit:cover}
+.fiches .papier{text-align:center}
+.liste-fiches{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:18px}
+.papier .liste-fiches a{padding:6px 14px;border:1px solid rgba(110,30,45,.35);border-radius:999px;text-decoration:none}
+.papier .liste-fiches a:hover,.papier .liste-fiches a:focus-visible{background:rgba(110,30,45,.1)}
