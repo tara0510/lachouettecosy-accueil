@@ -266,6 +266,43 @@
     .prod.seule { grid-column:1 / -1; width:100%; max-width:420px; justify-self:center; }
     .prod h3 { margin:0 0 8px; }
       .wrap { max-width: 1040px; }
+
+  /* Le marché de nuit */
+  @font-face { font-family:'Handelson'; src:url('/fonts/Handelson-Four.woff2') format('woff2'); font-display:swap; }
+  .hero { margin-bottom:12px; }
+  .hero h1 { font-family:'Handelson','Caveat',cursive; font-weight:400; font-size:clamp(42px,8vw,68px); }
+  .guirlande { position:relative; height:76px; margin-bottom:8px; }
+  .guirlande i { position:absolute; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#ffd98a; box-shadow:0 0 0 10px rgba(255,210,122,.14),0 0 18px 4px rgba(255,210,122,.35); }
+  .etals { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:36px; }
+  .etals[hidden] { display:none; }
+  .cagette { position:relative; height:250px; padding:0; border:0; background:none; cursor:pointer; color:inherit; font:inherit; transition:transform .25s, filter .25s; }
+  .cagette:before { content:''; position:absolute; left:0; right:0; bottom:0; height:62%; background:#3a2416; border-radius:10px; box-shadow:0 22px 34px rgba(0,0,0,.5); }
+  .cagette:hover { transform:translateY(-6px); }
+  .cagette[aria-pressed="true"] { transform:translateY(-10px); filter:drop-shadow(0 0 16px rgba(255,207,122,.75)); }
+  .cagette:focus-visible { outline:3px solid #ffd98a; outline-offset:6px; border-radius:10px; }
+  .feuilles img { position:absolute; top:12px; width:52%; height:170px; object-fit:cover; object-position:top; border-radius:6px; background:#fff; box-shadow:0 6px 14px rgba(0,0,0,.6); }
+  .feuilles img:nth-child(1) { left:8%; transform:rotate(-8deg); top:22px; }
+  .feuilles img:nth-child(2) { left:24%; }
+  .feuilles img:nth-child(3) { left:40%; transform:rotate(8deg); top:22px; }
+  .cagette .bois { position:absolute; left:0; right:0; bottom:0; display:flex; flex-direction:column; gap:6px; }
+  .cagette .bois i { height:30px; border-radius:5px; background:repeating-linear-gradient(178deg,#b9834f 0 5px,#a9743f 5px 11px,#bd8a57 11px 17px); box-shadow:inset 0 -5px 8px rgba(60,30,10,.45),0 3px 6px rgba(0,0,0,.4); }
+  .cagette .bois:before, .cagette .bois:after { content:''; position:absolute; top:-7px; bottom:-3px; width:16px; background:#8f5f30; border-radius:4px; z-index:1; }
+  .cagette .bois:before { left:9px; } .cagette .bois:after { right:9px; }
+  .ardoise { position:absolute; left:50%; bottom:26px; transform:translateX(-50%) rotate(-1.5deg); z-index:2; width:max-content; max-width:92%; background:#23262a; border:5px solid #8f5f30; border-radius:9px; padding:4px 14px 7px; font-family:'Handelson','Caveat',cursive; font-size:25px; line-height:1.15; color:#fff3e4; box-shadow:0 8px 14px rgba(0,0,0,.5); }
+  .prods.nappe { display:flex; flex-wrap:wrap; justify-content:center; gap:24px 16px; padding:28px 16px; border-radius:24px; scroll-margin-top:16px;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 30px,transparent 30px 60px),repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 30px,transparent 30px 60px) #7c2740; }
+  .nappe .prod { width:174px; background:none; border:0; border-radius:0; overflow:visible; animation:pose .4s ease both; }
+  .nappe .prod[hidden] { display:none; }
+  .nappe .prod-img { aspect-ratio:70/99; border-radius:8px; box-shadow:0 14px 26px rgba(0,0,0,.5); }
+  .nappe .prod-corps { position:relative; margin-top:12px; padding:12px 12px 14px; gap:8px; align-items:center; text-align:center; background:#f6e6cf; color:#4a1c2b; border-radius:8px; box-shadow:0 5px 12px rgba(0,0,0,.35); }
+  .nappe .prod h3 { font-size:17px; margin:0; }
+  .nappe .prod-acc, .nappe .prod-fmt { display:none; }
+  .nappe .prod-bas { flex-direction:column; gap:8px; padding-top:0; width:100%; }
+  .nappe .prix { color:#7c2740; font-weight:600; }
+  .nappe .bouton { padding:10px 6px; font-size:11px; letter-spacing:0; white-space:nowrap; }
+  @keyframes pose { from { opacity:0; transform:translateY(-22px) rotate(-3deg); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .nappe .prod { animation:none; } .cagette { transition:none; } }
+  @media (max-width:760px) { .etals { grid-template-columns:repeat(2,1fr); gap:16px 12px; } .cagette { height:210px; } .feuilles img { height:140px; } .cagette .bois i { height:25px; } .ardoise { font-size:21px; bottom:20px; } .prods.nappe { padding:22px 12px; gap:18px 12px; } .nappe .prod { width:calc(50% - 6px); } .nappe .prod-corps { padding:10px 6px 12px; } }
   </style>
 </head>
 <body>
@@ -278,14 +315,35 @@
       </div>
     </div>
     <div class="hero">
-      <div class="hero-badge"><img src="images/carte-boutique.jpg" alt="La Chouette Cosy présente un parchemin" loading="eager"></div>
-      <p class="hero-eyebrow">La Chouette Cosy</p>
-      <h1 id="t-h1">Des PDF à imprimer, pour ta pratique de l'année</h1>
-      <p id="t-sous">Calendrier, carnet, tarot, runes, pierres. Tu les imprimes chez toi. Tu reçois ton lien par mail juste après l'achat.</p>
+      <h1 id="t-h1">Le marché de nuit</h1>
+      <p id="t-sous">Choisis une cagette, elle se vide sur la nappe. Tu reçois ton PDF par mail juste après l'achat.</p>
     </div>
     <div class="offre-abo" id="t-abo">✨ <strong>Abonnés du Coin Mystique</strong> : -20&nbsp;% sur la boutique, appliqué automatiquement quand tu es connecté.</div>
-    <div class="prods">
-      <article class="prod">
+    <div class="guirlande" aria-hidden="true"><i style="left:6.25%;top:14px"></i><i style="left:12.50%;top:23px"></i><i style="left:18.75%;top:31px"></i><i style="left:25.00%;top:37px"></i><i style="left:31.25%;top:42px"></i><i style="left:37.50%;top:45px"></i><i style="left:43.75%;top:47px"></i><i style="left:50.00%;top:48px"></i><i style="left:56.25%;top:47px"></i><i style="left:62.50%;top:45px"></i><i style="left:68.75%;top:42px"></i><i style="left:75.00%;top:37px"></i><i style="left:81.25%;top:31px"></i><i style="left:87.50%;top:23px"></i><i style="left:93.75%;top:14px"></i></div>
+    <div class="etals" id="etals" hidden>
+      <button type="button" class="cagette" data-cag="lune" aria-pressed="false" aria-controls="nappe">
+        <span class="feuilles" aria-hidden="true"><img src="images/boutique-numerique/mon-annee-avec-la-chouette-2027-1.webp" alt=""><img src="images/boutique-numerique/calendrier-lunaire-2027-v2-1.webp" alt=""><img src="images/boutique-numerique/roue-de-l-annee-2027-v2-1.webp" alt=""></span>
+        <span class="bois" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ardoise" data-fr="Lune et saisons" data-en="Moon and seasons">Lune et saisons</span>
+      </button>
+      <button type="button" class="cagette" data-cag="tarot" aria-pressed="false" aria-controls="nappe">
+        <span class="feuilles" aria-hidden="true"><img src="images/boutique-numerique/infographie-tarot-de-marseille-v2-1.webp" alt=""><img src="images/boutique-numerique/infographie-tarot-rider-waite-smith-v2-1.webp" alt=""><img src="images/boutique-numerique/pack-duo-tarot-marseille-rider-waite-smith-v2-1.webp" alt=""></span>
+        <span class="bois" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ardoise" data-fr="Tarot" data-en="Tarot">Tarot</span>
+      </button>
+      <button type="button" class="cagette" data-cag="grimoire" aria-pressed="false" aria-controls="nappe">
+        <span class="feuilles" aria-hidden="true"><img src="images/boutique-numerique/infographie-runes-v2-1.webp" alt=""><img src="images/boutique-numerique/guide-des-pierres-v2-1.webp" alt=""><img src="images/boutique-numerique/guide-visuel-huiles-essentielles-v2-1.webp" alt=""></span>
+        <span class="bois" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ardoise" data-fr="Grimoire" data-en="Grimoire">Grimoire</span>
+      </button>
+      <button type="button" class="cagette" data-cag="quotidien" aria-pressed="false" aria-controls="nappe">
+        <span class="feuilles" aria-hidden="true"><img src="images/boutique-numerique/le-menage-tout-doux-1.webp" alt=""><img src="images/boutique-numerique/kit-suivi-1.webp" alt=""><img src="images/boutique-numerique/kit-lecture-1.webp" alt=""></span>
+        <span class="bois" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ardoise" data-fr="Au quotidien" data-en="Everyday life">Au quotidien</span>
+      </button>
+    </div>
+    <div class="prods nappe" id="nappe">
+      <article data-cag="lune" class="prod">
         <a class="prod-img" href="https://app.lachouettecosy.com/boutique/mon-annee-avec-la-chouette-2027" aria-label="Bullet journal 2027"><img src="images/boutique-numerique/mon-annee-avec-la-chouette-2027-1.webp" alt="Bullet journal 2027" id="p10-img" width="1000" height="1000" loading="lazy"></a>
         <div class="prod-corps">
           <h3 id="p10-nom">Bullet journal 2027</h3>
@@ -294,7 +352,7 @@
           <div class="prod-bas"><span class="prix" id="p10-prix">12,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/mon-annee-avec-la-chouette-2027" id="p10-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
-      <article class="prod">
+      <article data-cag="lune" class="prod">
         <a class="prod-img" href="https://app.lachouettecosy.com/boutique/calendrier-lunaire-2027" aria-label="Calendrier lunaire 2027"><img src="images/boutique-numerique/calendrier-lunaire-2027-v2-1.webp" alt="Calendrier lunaire 2027" id="p0-img" width="989" height="1400" loading="lazy" style="object-position:center 42%"></a>
         <div class="prod-corps">
           <h3 id="p0-nom">Calendrier lunaire 2027</h3>
@@ -303,7 +361,7 @@
           <div class="prod-bas"><span class="prix" id="p0-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/calendrier-lunaire-2027" id="p0-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
-      <article class="prod">
+      <article data-cag="lune" class="prod">
         <a class="prod-img" href="https://app.lachouettecosy.com/boutique/roue-de-l-annee-2027" aria-label="La roue de l'année 2027"><img src="images/boutique-numerique/roue-de-l-annee-2027-v2-1.webp" alt="La roue de l'année 2027" id="p1-img" width="989" height="1400" loading="lazy" style="object-position:center 42%"></a>
         <div class="prod-corps">
           <h3 id="p1-nom">La roue de l'année 2027</h3>
@@ -312,52 +370,7 @@
           <div class="prod-bas"><span class="prix" id="p1-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/roue-de-l-annee-2027" id="p1-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/infographie-tarot-de-marseille" aria-label="Infographie du Tarot de Marseille"><img src="images/boutique-numerique/infographie-tarot-de-marseille-v2-1.webp" alt="Infographie du Tarot de Marseille" id="p2-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
-        <div class="prod-corps">
-          <h3 id="p2-nom">Infographie du Tarot de Marseille</h3>
-          <p class="prod-acc" id="p2-acc">Les 78 cartes du Tarot de Marseille sur 5 pages, avec des tirages et un tirage de la chouette.</p>
-          <p class="prod-fmt" id="p2-fmt">5 pages A4 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p2-prix">6,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/infographie-tarot-de-marseille" id="p2-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/infographie-tarot-rider-waite-smith" aria-label="Infographie du Tarot de Rider-Waite-Smith"><img src="images/boutique-numerique/infographie-tarot-rider-waite-smith-v2-1.webp" alt="Infographie du Tarot de Rider-Waite-Smith" id="p3-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
-        <div class="prod-corps">
-          <h3 id="p3-nom">Infographie du Tarot de Rider-Waite-Smith</h3>
-          <p class="prod-acc" id="p3-acc">Les 78 cartes du Rider-Waite-Smith sur 5 pages, avec des tirages, les symboles et un tirage de la chouette.</p>
-          <p class="prod-fmt" id="p3-fmt">5 pages A4 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p3-prix">6,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/infographie-tarot-rider-waite-smith" id="p3-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/pack-duo-tarot-marseille-rider-waite-smith" aria-label="Pack duo : Marseille et Rider-Waite-Smith"><img src="images/boutique-numerique/pack-duo-tarot-marseille-rider-waite-smith-v2-1.webp" alt="Pack duo : Marseille et Rider-Waite-Smith" id="p4-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
-        <div class="prod-corps">
-          <h3 id="p4-nom">Pack duo : Marseille et Rider-Waite-Smith</h3>
-          <p class="prod-acc" id="p4-acc">Les deux infographies, plus un bonus d'une page pour passer d'un jeu à l'autre.</p>
-          <p class="prod-fmt" id="p4-fmt">3 PDF · économie de 1,90 €</p>
-          <div class="prod-bas"><span class="prix" id="p4-prix">11,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/pack-duo-tarot-marseille-rider-waite-smith" id="p4-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/infographie-runes" aria-label="Infographie des Runes"><img src="images/boutique-numerique/infographie-runes-v2-1.webp" alt="Infographie des Runes" id="p5-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
-        <div class="prod-corps">
-          <h3 id="p5-nom">Infographie des Runes</h3>
-          <p class="prod-acc" id="p5-acc">Les 24 runes du Futhark ancien sur 5 pages A4 : sens, élément, et ce que dit la rune à l'envers.</p>
-          <p class="prod-fmt" id="p5-fmt">5 pages A4 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p5-prix">5,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/infographie-runes" id="p5-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/guide-des-pierres" aria-label="Guide des pierres"><img src="images/boutique-numerique/guide-des-pierres-v2-1.webp" alt="Guide des pierres" id="p6-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
-        <div class="prod-corps">
-          <h3 id="p6-nom">Guide des pierres</h3>
-          <p class="prod-acc" id="p6-acc">93 pierres rangées par intention, avec leurs mots-clés, leurs chakras, leur dureté et leur entretien.</p>
-          <p class="prod-fmt" id="p6-fmt">9 pages A4 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p6-prix">8,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/guide-des-pierres" id="p6-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
+      <article data-cag="lune" class="prod">
         <a class="prod-img" href="https://app.lachouettecosy.com/boutique/journal-de-pleine-lune-2027" aria-label="Journal de pleine lune 2027"><img src="images/boutique-numerique/journal-de-pleine-lune-2027-v2-1.webp" alt="Journal de pleine lune 2027" id="p7-img" width="989" height="1400" loading="lazy" style="object-position:center 42%"></a>
         <div class="prod-corps">
           <h3 id="p7-nom">Journal de pleine lune 2027</h3>
@@ -366,34 +379,7 @@
           <div class="prod-bas"><span class="prix" id="p7-prix">7,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/journal-de-pleine-lune-2027" id="p7-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/poster-des-4-maisons" aria-label="Poster des 4 maisons"><img src="images/boutique-numerique/poster-des-4-maisons-v2-1.webp" alt="Poster des 4 maisons" id="p8-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
-        <div class="prod-corps">
-          <h3 id="p8-nom">Poster des 4 maisons</h3>
-          <p class="prod-acc" id="p8-acc">La chouette veille sur quatre maisons : Souffle, Braise, Onde, Racine. Laquelle t'attend ?</p>
-          <p class="prod-fmt" id="p8-fmt">1 page A4 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p8-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/poster-des-4-maisons" id="p8-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/guide-visuel-huiles-essentielles" aria-label="Guide visuel des huiles essentielles"><img src="images/boutique-numerique/guide-visuel-huiles-essentielles-v2-1.webp" alt="Guide visuel des huiles essentielles" id="p9-img" width="900" height="1273" loading="lazy" style="object-position:center top"></a>
-        <div class="prod-corps">
-          <h3 id="p9-nom">Guide visuel des huiles essentielles</h3>
-          <p class="prod-acc" id="p9-acc">10 huiles essentielles en fiches illustrées : ambiance, moment de la journée, pierre et plante associées, précautions.</p>
-          <p class="prod-fmt" id="p9-fmt">12 pages A4 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p9-prix">6,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/guide-visuel-huiles-essentielles" id="p9-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/le-menage-tout-doux" aria-label="Le ménage tout doux"><img src="images/boutique-numerique/le-menage-tout-doux-1.webp" alt="Le ménage tout doux" id="p11-img" width="700" height="990" loading="lazy"></a>
-        <div class="prod-corps">
-          <h3 id="p11-nom">Le ménage tout doux</h3>
-          <p class="prod-acc" id="p11-acc">Faire ce qu'on peut, selon son énergie : des pages à imprimer pour tenir sa maison sans culpabiliser.</p>
-          <p class="prod-fmt" id="p11-fmt">8 pages A4 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p11-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/le-menage-tout-doux" id="p11-btn" style="text-decoration:none;">Voir le détail →</a></div>
-        </div>
-      </article>
-      <article class="prod">
+      <article data-cag="lune" class="prod">
         <a class="prod-img" href="https://app.lachouettecosy.com/boutique/affiche-des-lunes-2027" aria-label="Affiche des lunes 2027"><img src="images/boutique-numerique/affiche-des-lunes-2027-1.webp" alt="Affiche des lunes 2027" id="p12-img" width="700" height="991" loading="lazy"></a>
         <div class="prod-corps">
           <h3 id="p12-nom">Affiche des lunes 2027</h3>
@@ -402,16 +388,61 @@
           <div class="prod-bas"><span class="prix" id="p12-prix">3,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/affiche-des-lunes-2027" id="p12-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
-      <article class="prod">
-        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/mon-kit-lecture" aria-label="Mon kit lecture"><img src="images/boutique-numerique/kit-lecture-1.webp" alt="Mon kit lecture" id="p13-img" width="700" height="990" loading="lazy"></a>
+      <article data-cag="tarot" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/infographie-tarot-de-marseille" aria-label="Infographie du Tarot de Marseille"><img src="images/boutique-numerique/infographie-tarot-de-marseille-v2-1.webp" alt="Infographie du Tarot de Marseille" id="p2-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
         <div class="prod-corps">
-          <h3 id="p13-nom">Mon kit lecture</h3>
-          <p class="prod-acc" id="p13-acc">Ta bibliothèque à colorier, ta pile à lire, tes fiches et un tournoi de tes livres.</p>
-          <p class="prod-fmt" id="p13-fmt">9 pages A5 · PDF</p>
-          <div class="prod-bas"><span class="prix" id="p13-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/mon-kit-lecture" id="p13-btn" style="text-decoration:none;">Voir le détail →</a></div>
+          <h3 id="p2-nom">Infographie du Tarot de Marseille</h3>
+          <p class="prod-acc" id="p2-acc">Les 78 cartes du Tarot de Marseille sur 5 pages, avec des tirages et un tirage de la chouette.</p>
+          <p class="prod-fmt" id="p2-fmt">5 pages A4 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p2-prix">6,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/infographie-tarot-de-marseille" id="p2-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
-      <article class="prod">
+      <article data-cag="tarot" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/infographie-tarot-rider-waite-smith" aria-label="Infographie du Tarot de Rider-Waite-Smith"><img src="images/boutique-numerique/infographie-tarot-rider-waite-smith-v2-1.webp" alt="Infographie du Tarot de Rider-Waite-Smith" id="p3-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
+        <div class="prod-corps">
+          <h3 id="p3-nom">Infographie du Tarot de Rider-Waite-Smith</h3>
+          <p class="prod-acc" id="p3-acc">Les 78 cartes du Rider-Waite-Smith sur 5 pages, avec des tirages, les symboles et un tirage de la chouette.</p>
+          <p class="prod-fmt" id="p3-fmt">5 pages A4 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p3-prix">6,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/infographie-tarot-rider-waite-smith" id="p3-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="tarot" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/pack-duo-tarot-marseille-rider-waite-smith" aria-label="Pack duo : Marseille et Rider-Waite-Smith"><img src="images/boutique-numerique/pack-duo-tarot-marseille-rider-waite-smith-v2-1.webp" alt="Pack duo : Marseille et Rider-Waite-Smith" id="p4-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
+        <div class="prod-corps">
+          <h3 id="p4-nom">Pack duo : Marseille et Rider-Waite-Smith</h3>
+          <p class="prod-acc" id="p4-acc">Les deux infographies, plus un bonus d'une page pour passer d'un jeu à l'autre.</p>
+          <p class="prod-fmt" id="p4-fmt">3 PDF · économie de 1,90 €</p>
+          <div class="prod-bas"><span class="prix" id="p4-prix">11,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/pack-duo-tarot-marseille-rider-waite-smith" id="p4-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="grimoire" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/infographie-runes" aria-label="Infographie des Runes"><img src="images/boutique-numerique/infographie-runes-v2-1.webp" alt="Infographie des Runes" id="p5-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
+        <div class="prod-corps">
+          <h3 id="p5-nom">Infographie des Runes</h3>
+          <p class="prod-acc" id="p5-acc">Les 24 runes du Futhark ancien sur 5 pages A4 : sens, élément, et ce que dit la rune à l'envers.</p>
+          <p class="prod-fmt" id="p5-fmt">5 pages A4 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p5-prix">5,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/infographie-runes" id="p5-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="grimoire" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/guide-des-pierres" aria-label="Guide des pierres"><img src="images/boutique-numerique/guide-des-pierres-v2-1.webp" alt="Guide des pierres" id="p6-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
+        <div class="prod-corps">
+          <h3 id="p6-nom">Guide des pierres</h3>
+          <p class="prod-acc" id="p6-acc">93 pierres rangées par intention, avec leurs mots-clés, leurs chakras, leur dureté et leur entretien.</p>
+          <p class="prod-fmt" id="p6-fmt">9 pages A4 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p6-prix">8,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/guide-des-pierres" id="p6-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="grimoire" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/guide-visuel-huiles-essentielles" aria-label="Guide visuel des huiles essentielles"><img src="images/boutique-numerique/guide-visuel-huiles-essentielles-v2-1.webp" alt="Guide visuel des huiles essentielles" id="p9-img" width="900" height="1273" loading="lazy" style="object-position:center top"></a>
+        <div class="prod-corps">
+          <h3 id="p9-nom">Guide visuel des huiles essentielles</h3>
+          <p class="prod-acc" id="p9-acc">10 huiles essentielles en fiches illustrées : ambiance, moment de la journée, pierre et plante associées, précautions.</p>
+          <p class="prod-fmt" id="p9-fmt">12 pages A4 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p9-prix">6,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/guide-visuel-huiles-essentielles" id="p9-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="grimoire" class="prod">
         <a class="prod-img" href="https://app.lachouettecosy.com/boutique/mon-kit-grimoire" aria-label="Mon kit grimoire"><img src="images/boutique-numerique/kit-grimoire-1.webp" alt="Mon kit grimoire" id="p14-img" width="700" height="990" loading="lazy"></a>
         <div class="prod-corps">
           <h3 id="p14-nom">Mon kit grimoire</h3>
@@ -420,13 +451,40 @@
           <div class="prod-bas"><span class="prix" id="p14-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/mon-kit-grimoire" id="p14-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
-      <article class="prod">
+      <article data-cag="grimoire" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/poster-des-4-maisons" aria-label="Poster des 4 maisons"><img src="images/boutique-numerique/poster-des-4-maisons-v2-1.webp" alt="Poster des 4 maisons" id="p8-img" width="989" height="1400" loading="lazy" style="object-position:center top"></a>
+        <div class="prod-corps">
+          <h3 id="p8-nom">Poster des 4 maisons</h3>
+          <p class="prod-acc" id="p8-acc">La chouette veille sur quatre maisons : Souffle, Braise, Onde, Racine. Laquelle t'attend ?</p>
+          <p class="prod-fmt" id="p8-fmt">1 page A4 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p8-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/poster-des-4-maisons" id="p8-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="quotidien" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/le-menage-tout-doux" aria-label="Le ménage tout doux"><img src="images/boutique-numerique/le-menage-tout-doux-1.webp" alt="Le ménage tout doux" id="p11-img" width="700" height="990" loading="lazy"></a>
+        <div class="prod-corps">
+          <h3 id="p11-nom">Le ménage tout doux</h3>
+          <p class="prod-acc" id="p11-acc">Faire ce qu'on peut, selon son énergie : des pages à imprimer pour tenir sa maison sans culpabiliser.</p>
+          <p class="prod-fmt" id="p11-fmt">8 pages A4 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p11-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/le-menage-tout-doux" id="p11-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="quotidien" class="prod">
         <a class="prod-img" href="https://app.lachouettecosy.com/boutique/mon-kit-suivi" aria-label="Mon kit suivi"><img src="images/boutique-numerique/kit-suivi-1.webp" alt="Mon kit suivi" id="p15-img" width="700" height="990" loading="lazy"></a>
         <div class="prod-corps">
           <h3 id="p15-nom">Mon kit suivi</h3>
           <p class="prod-acc" id="p15-acc">Tes habitudes, ton sommeil, ton énergie, ton humeur et tes petites victoires, à colorier jour après jour.</p>
           <p class="prod-fmt" id="p15-fmt">10 pages A5 · PDF</p>
           <div class="prod-bas"><span class="prix" id="p15-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/mon-kit-suivi" id="p15-btn" style="text-decoration:none;">Voir le détail →</a></div>
+        </div>
+      </article>
+      <article data-cag="quotidien" class="prod">
+        <a class="prod-img" href="https://app.lachouettecosy.com/boutique/mon-kit-lecture" aria-label="Mon kit lecture"><img src="images/boutique-numerique/kit-lecture-1.webp" alt="Mon kit lecture" id="p13-img" width="700" height="990" loading="lazy"></a>
+        <div class="prod-corps">
+          <h3 id="p13-nom">Mon kit lecture</h3>
+          <p class="prod-acc" id="p13-acc">Ta bibliothèque à colorier, ta pile à lire, tes fiches et un tournoi de tes livres.</p>
+          <p class="prod-fmt" id="p13-fmt">9 pages A5 · PDF</p>
+          <div class="prod-bas"><span class="prix" id="p13-prix">4,90 €</span><a class="bouton" href="https://app.lachouettecosy.com/boutique/mon-kit-lecture" id="p13-btn" style="text-decoration:none;">Voir le détail →</a></div>
         </div>
       </article>
     </div>
@@ -436,7 +494,7 @@
     <footer id="pied">🦉 La Chouette Cosy — <a href="/">Retour à l'accueil</a><div class="footer-social"><a href="https://www.instagram.com/lachouettecosy/" target="_blank" rel="noopener">📷 Instagram</a><a href="https://www.tiktok.com/@coincosymystique" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://www.pinterest.com/Lachouettecosypointcom/" target="_blank" rel="noopener">📌 Pinterest</a><a href="https://www.facebook.com/lachouettecosy/" target="_blank" rel="noopener">👍 Facebook</a><a href="https://www.youtube.com/@LaChouetteCosy" target="_blank" rel="noopener">▶️ YouTube</a></div></footer>
   </div>
   <script>
-    var I18N = { fr: {"p12nom": "Affiche des lunes 2027", "p12acc": "Toutes les lunes de 2027 sur une seule affiche, jour après jour.", "p12fmt": "1 page A4 ou A3 · PDF", "p12prix": "3,90 €", "p12alt": "Affiche des lunes 2027", "p13nom": "Mon kit lecture", "p13acc": "Ta bibliothèque à colorier, ta pile à lire, tes fiches et un tournoi de tes livres.", "p13fmt": "9 pages A5 · PDF", "p13prix": "4,90 €", "p13alt": "Mon kit lecture", "p14nom": "Mon kit grimoire", "p14acc": "Ton apothicaire et tes pierres à colorier, ton herbier, tes potions et tes correspondances.", "p14fmt": "9 pages A5 · PDF", "p14prix": "4,90 €", "p14alt": "Mon kit grimoire", "p15nom": "Mon kit suivi", "p15acc": "Tes habitudes, ton sommeil, ton énergie, ton humeur et tes petites victoires, à colorier jour après jour.", "p15fmt": "10 pages A5 · PDF", "p15prix": "4,90 €", "p15alt": "Mon kit suivi", "p11nom": "Le ménage tout doux", "p11acc": "Faire ce qu'on peut, selon son énergie : des pages à imprimer pour tenir sa maison sans culpabiliser.", "p11fmt": "8 pages A4 · PDF", "p11prix": "4,90 €", "p11alt": "Le ménage tout doux", "h1": "Des PDF à imprimer, pour ta pratique de l'année", "sous": "Calendrier, carnet, tarot, runes, pierres. Tu les imprimes chez toi. Tu reçois ton lien par mail juste après l'achat.", "btn": "Voir le détail →", "retour": "← Retour à l'accueil", "abo": "✨ <strong>Abonnés du Coin Mystique<\/strong> : -20&nbsp;% sur la boutique, appliqué automatiquement quand tu es connecté.", "livraison": "<span class=\"script\">Comment ça marche<\/span>Tu paies sur app.lachouettecosy.com, tu reçois un mail avec le lien de téléchargement (valable 7&nbsp;jours). Les PDF sont à imprimer chez toi, pour un usage personnel.", "cta": "Entrer dans la boutique →", "goodies": "Tu cherches plutôt des mugs, tee-shirts et tote bags ? <a href=\"https://la-chouette-cosy.tpopsite.com/\">Les objets de la chouette<\/a>.", "pied": "🦉 La Chouette Cosy — <a href=\"/\">Retour à l'accueil<\/a><div class=\"footer-social\"><a href=\"https://www.instagram.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">📷 Instagram<\/a><a href=\"https://www.tiktok.com/@coincosymystique\" target=\"_blank\" rel=\"noopener\">🎵 TikTok<\/a><a href=\"https://www.pinterest.com/Lachouettecosypointcom/\" target=\"_blank\" rel=\"noopener\">📌 Pinterest<\/a><a href=\"https://www.facebook.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">👍 Facebook<\/a><a href=\"https://www.youtube.com/@LaChouetteCosy\" target=\"_blank\" rel=\"noopener\">▶️ YouTube<\/a><\/div>", "p0nom": "Calendrier lunaire 2027", "p0acc": "La lune de chaque jour de 2027, mois par mois, avec l'heure de Paris pour chaque phase.", "p0fmt": "15 pages A4 · PDF", "p0prix": "4,90 €", "p0alt": "Calendrier lunaire 2027", "p1nom": "La roue de l'année 2027", "p1acc": "Les huit fêtes de la roue de l'année avec leurs dates 2027, et une page de journal pour chacune.", "p1fmt": "11 pages A4 · PDF", "p1prix": "4,90 €", "p1alt": "La roue de l'année 2027", "p2nom": "Infographie du Tarot de Marseille", "p2acc": "Les 78 cartes du Tarot de Marseille sur 5 pages, avec des tirages et un tirage de la chouette.", "p2fmt": "5 pages A4 · PDF", "p2prix": "6,90 €", "p2alt": "Infographie du Tarot de Marseille", "p3nom": "Infographie du Tarot de Rider-Waite-Smith", "p3acc": "Les 78 cartes du Rider-Waite-Smith sur 5 pages, avec des tirages, les symboles et un tirage de la chouette.", "p3fmt": "5 pages A4 · PDF", "p3prix": "6,90 €", "p3alt": "Infographie du Tarot de Rider-Waite-Smith", "p4nom": "Pack duo : Marseille et Rider-Waite-Smith", "p4acc": "Les deux infographies, plus un bonus d'une page pour passer d'un jeu à l'autre.", "p4fmt": "3 PDF · économie de 1,90 €", "p4prix": "11,90 €", "p4alt": "Pack duo : Marseille et Rider-Waite-Smith", "p5nom": "Infographie des Runes", "p5acc": "Les 24 runes du Futhark ancien sur 5 pages A4 : sens, élément, et ce que dit la rune à l'envers.", "p5fmt": "5 pages A4 · PDF", "p5prix": "5,90 €", "p5alt": "Infographie des Runes", "p6nom": "Guide des pierres", "p6acc": "93 pierres rangées par intention, avec leurs mots-clés, leurs chakras, leur dureté et leur entretien.", "p6fmt": "9 pages A4 · PDF", "p6prix": "8,90 €", "p6alt": "Guide des pierres", "p7nom": "Journal de pleine lune 2027", "p7acc": "Douze cycles, de la nouvelle lune à la pleine lune, pour semer, observer, libérer et dire merci.", "p7fmt": "29 pages A4 · PDF", "p7prix": "7,90 €", "p7alt": "Journal de pleine lune 2027", "p8nom": "Poster des 4 maisons", "p8acc": "La chouette veille sur quatre maisons : Souffle, Braise, Onde, Racine. Laquelle t'attend ?", "p8fmt": "1 page A4 · PDF", "p8prix": "4,90 €", "p8alt": "Poster des 4 maisons", "p9nom": "Guide visuel des huiles essentielles", "p9acc": "10 huiles essentielles en fiches illustrées : ambiance, moment de la journée, pierre et plante associées, précautions.", "p9fmt": "12 pages A4 · PDF", "p9prix": "6,90 €", "p9alt": "Guide visuel des huiles essentielles", "p10nom": "Bullet journal 2027", "p10acc": "Un bullet journal à colorier et un agenda pour toute l'année, en trois versions.", "p10fmt": "3 PDF de 135 pages · A5", "p10prix": "12,90 €", "p10alt": "Bullet journal 2027", "rpdf": "Les PDF à imprimer", "rapp": "Les applications"}, en: {"p12nom": "2027 moon poster", "p12acc": "Every moon of 2027 on a single poster, day by day. PDF in French.", "p12fmt": "1 page A4 or A3 · PDF", "p12prix": "3.90 €", "p12alt": "2027 moon poster", "p13nom": "My reading kit", "p13acc": "A bookshelf to colour, your reading pile, book sheets and a tournament of your reads. PDF in French.", "p13fmt": "9 A5 pages · PDF", "p13prix": "4.90 €", "p13alt": "My reading kit", "p14nom": "My grimoire kit", "p14acc": "An apothecary and stones to colour, your herbarium, potions and correspondences. PDF in French.", "p14fmt": "9 A5 pages · PDF", "p14prix": "4.90 €", "p14alt": "My grimoire kit", "p15nom": "My tracking kit", "p15acc": "Habits, sleep, energy, mood and small wins, to colour day by day. PDF in French.", "p15fmt": "10 A5 pages · PDF", "p15prix": "4.90 €", "p15alt": "My tracking kit", "p11nom": "Gentle cleaning planner", "p11acc": "Do what you can, with the energy you have: printable pages to look after your home without guilt. PDF in French.", "p11fmt": "8 A4 pages · PDF", "p11prix": "4.90 €", "p11alt": "Gentle cleaning planner", "h1": "Printable PDFs for your practice this year", "sous": "Calendar, planner, tarot, runes and stones. You print them at home. Your link arrives by email right after your purchase.", "btn": "See details →", "retour": "← Back to home", "abo": "✨ <strong>Coin Mystique subscribers<\/strong>: 20&nbsp;% off the shop, applied automatically when you are logged in.", "livraison": "<span class=\"script\">How it works<\/span>You pay on app.lachouettecosy.com, then receive an email with the download link (valid for 7&nbsp;days). PDFs are for you to print at home, for personal use.", "cta": "Enter the shop →", "goodies": "Looking for mugs, t-shirts and tote bags instead? <a href=\"https://la-chouette-cosy.tpopsite.com/\">The owl goodies<\/a>.", "pied": "🦉 La Chouette Cosy — <a href=\"/\">Back to home<\/a><div class=\"footer-social\"><a href=\"https://www.instagram.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">📷 Instagram<\/a><a href=\"https://www.tiktok.com/@coincosymystique\" target=\"_blank\" rel=\"noopener\">🎵 TikTok<\/a><a href=\"https://www.pinterest.com/Lachouettecosypointcom/\" target=\"_blank\" rel=\"noopener\">📌 Pinterest<\/a><a href=\"https://www.facebook.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">👍 Facebook<\/a><a href=\"https://www.youtube.com/@LaChouetteCosy\" target=\"_blank\" rel=\"noopener\">▶️ YouTube<\/a><\/div>", "p0nom": "Lunar calendar 2027", "p0acc": "The moon for every day of 2027, month by month, with Paris time for each phase.", "p0fmt": "15 A4 pages · PDF", "p0prix": "4.90 €", "p0alt": "Lunar calendar 2027", "p1nom": "The wheel of the year 2027", "p1acc": "The eight festivals of the wheel of the year with their 2027 dates, and a journal page for each.", "p1fmt": "11 A4 pages · PDF", "p1prix": "4.90 €", "p1alt": "The wheel of the year 2027", "p2nom": "Tarot de Marseille infographic", "p2acc": "All 78 cards of the Tarot de Marseille on 5 pages, with spreads and the owl spread.", "p2fmt": "5 A4 pages · PDF", "p2prix": "6.90 €", "p2alt": "Tarot de Marseille infographic", "p3nom": "Rider-Waite-Smith tarot infographic", "p3acc": "All 78 Rider-Waite-Smith cards on 5 pages, with spreads, symbols and the owl spread.", "p3fmt": "5 A4 pages · PDF", "p3prix": "6.90 €", "p3alt": "Rider-Waite-Smith tarot infographic", "p4nom": "Duo pack: Marseille and Rider-Waite-Smith", "p4acc": "Both infographics, plus a one-page bonus to switch from one deck to the other.", "p4fmt": "3 PDFs · save €1.90", "p4prix": "11.90 €", "p4alt": "Duo pack: Marseille and Rider-Waite-Smith", "p5nom": "Runes infographic", "p5acc": "The 24 runes of the Elder Futhark on 5 A4 pages: meaning, element, and what the rune says reversed.", "p5fmt": "5 A4 pages · PDF", "p5prix": "5.90 €", "p5alt": "Runes infographic", "p6nom": "Guide to stones", "p6acc": "93 stones sorted by intention, with keywords, chakras, hardness and care.", "p6fmt": "9 A4 pages · PDF", "p6prix": "8.90 €", "p6alt": "Guide to stones", "p7nom": "Full moon journal 2027", "p7acc": "Twelve cycles, from new moon to full moon, to sow, observe, let go and give thanks.", "p7fmt": "29 A4 pages · PDF", "p7prix": "7.90 €", "p7alt": "Full moon journal 2027", "p8nom": "Poster of the 4 houses", "p8acc": "The owl watches over four houses: Souffle, Braise, Onde, Racine. Which one awaits you?", "p8fmt": "1 A4 page · PDF", "p8prix": "4.90 €", "p8alt": "Poster of the 4 houses", "p9nom": "Visual guide to essential oils", "p9acc": "10 essential oils as illustrated cards: mood, time of day, matching stone and plant, precautions.", "p9fmt": "12 A4 pages · PDF", "p9prix": "6.90 €", "p9alt": "Visual guide to essential oils", "p10nom": "2027 bullet journal", "p10acc": "A colouring bullet journal and a planner for the whole year, in three versions.", "p10fmt": "3 PDFs of 135 pages · A5", "p10prix": "12.90 €", "p10alt": "2027 bullet journal", "rpdf": "Printable PDFs", "rapp": "Apps"} };
+    var I18N = { fr: {"p12nom": "Affiche des lunes 2027", "p12acc": "Toutes les lunes de 2027 sur une seule affiche, jour après jour.", "p12fmt": "1 page A4 ou A3 · PDF", "p12prix": "3,90 €", "p12alt": "Affiche des lunes 2027", "p13nom": "Mon kit lecture", "p13acc": "Ta bibliothèque à colorier, ta pile à lire, tes fiches et un tournoi de tes livres.", "p13fmt": "9 pages A5 · PDF", "p13prix": "4,90 €", "p13alt": "Mon kit lecture", "p14nom": "Mon kit grimoire", "p14acc": "Ton apothicaire et tes pierres à colorier, ton herbier, tes potions et tes correspondances.", "p14fmt": "9 pages A5 · PDF", "p14prix": "4,90 €", "p14alt": "Mon kit grimoire", "p15nom": "Mon kit suivi", "p15acc": "Tes habitudes, ton sommeil, ton énergie, ton humeur et tes petites victoires, à colorier jour après jour.", "p15fmt": "10 pages A5 · PDF", "p15prix": "4,90 €", "p15alt": "Mon kit suivi", "p11nom": "Le ménage tout doux", "p11acc": "Faire ce qu'on peut, selon son énergie : des pages à imprimer pour tenir sa maison sans culpabiliser.", "p11fmt": "8 pages A4 · PDF", "p11prix": "4,90 €", "p11alt": "Le ménage tout doux", "h1": "Le marché de nuit", "sous": "Choisis une cagette, elle se vide sur la nappe. Tu reçois ton PDF par mail juste après l'achat.", "btn": "Voir le détail →", "retour": "← Retour à l'accueil", "abo": "✨ <strong>Abonnés du Coin Mystique<\/strong> : -20&nbsp;% sur la boutique, appliqué automatiquement quand tu es connecté.", "livraison": "<span class=\"script\">Comment ça marche<\/span>Tu paies sur app.lachouettecosy.com, tu reçois un mail avec le lien de téléchargement (valable 7&nbsp;jours). Les PDF sont à imprimer chez toi, pour un usage personnel.", "cta": "Entrer dans la boutique →", "goodies": "Tu cherches plutôt des mugs, tee-shirts et tote bags ? <a href=\"https://la-chouette-cosy.tpopsite.com/\">Les objets de la chouette<\/a>.", "pied": "🦉 La Chouette Cosy — <a href=\"/\">Retour à l'accueil<\/a><div class=\"footer-social\"><a href=\"https://www.instagram.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">📷 Instagram<\/a><a href=\"https://www.tiktok.com/@coincosymystique\" target=\"_blank\" rel=\"noopener\">🎵 TikTok<\/a><a href=\"https://www.pinterest.com/Lachouettecosypointcom/\" target=\"_blank\" rel=\"noopener\">📌 Pinterest<\/a><a href=\"https://www.facebook.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">👍 Facebook<\/a><a href=\"https://www.youtube.com/@LaChouetteCosy\" target=\"_blank\" rel=\"noopener\">▶️ YouTube<\/a><\/div>", "p0nom": "Calendrier lunaire 2027", "p0acc": "La lune de chaque jour de 2027, mois par mois, avec l'heure de Paris pour chaque phase.", "p0fmt": "15 pages A4 · PDF", "p0prix": "4,90 €", "p0alt": "Calendrier lunaire 2027", "p1nom": "La roue de l'année 2027", "p1acc": "Les huit fêtes de la roue de l'année avec leurs dates 2027, et une page de journal pour chacune.", "p1fmt": "11 pages A4 · PDF", "p1prix": "4,90 €", "p1alt": "La roue de l'année 2027", "p2nom": "Infographie du Tarot de Marseille", "p2acc": "Les 78 cartes du Tarot de Marseille sur 5 pages, avec des tirages et un tirage de la chouette.", "p2fmt": "5 pages A4 · PDF", "p2prix": "6,90 €", "p2alt": "Infographie du Tarot de Marseille", "p3nom": "Infographie du Tarot de Rider-Waite-Smith", "p3acc": "Les 78 cartes du Rider-Waite-Smith sur 5 pages, avec des tirages, les symboles et un tirage de la chouette.", "p3fmt": "5 pages A4 · PDF", "p3prix": "6,90 €", "p3alt": "Infographie du Tarot de Rider-Waite-Smith", "p4nom": "Pack duo : Marseille et Rider-Waite-Smith", "p4acc": "Les deux infographies, plus un bonus d'une page pour passer d'un jeu à l'autre.", "p4fmt": "3 PDF · économie de 1,90 €", "p4prix": "11,90 €", "p4alt": "Pack duo : Marseille et Rider-Waite-Smith", "p5nom": "Infographie des Runes", "p5acc": "Les 24 runes du Futhark ancien sur 5 pages A4 : sens, élément, et ce que dit la rune à l'envers.", "p5fmt": "5 pages A4 · PDF", "p5prix": "5,90 €", "p5alt": "Infographie des Runes", "p6nom": "Guide des pierres", "p6acc": "93 pierres rangées par intention, avec leurs mots-clés, leurs chakras, leur dureté et leur entretien.", "p6fmt": "9 pages A4 · PDF", "p6prix": "8,90 €", "p6alt": "Guide des pierres", "p7nom": "Journal de pleine lune 2027", "p7acc": "Douze cycles, de la nouvelle lune à la pleine lune, pour semer, observer, libérer et dire merci.", "p7fmt": "29 pages A4 · PDF", "p7prix": "7,90 €", "p7alt": "Journal de pleine lune 2027", "p8nom": "Poster des 4 maisons", "p8acc": "La chouette veille sur quatre maisons : Souffle, Braise, Onde, Racine. Laquelle t'attend ?", "p8fmt": "1 page A4 · PDF", "p8prix": "4,90 €", "p8alt": "Poster des 4 maisons", "p9nom": "Guide visuel des huiles essentielles", "p9acc": "10 huiles essentielles en fiches illustrées : ambiance, moment de la journée, pierre et plante associées, précautions.", "p9fmt": "12 pages A4 · PDF", "p9prix": "6,90 €", "p9alt": "Guide visuel des huiles essentielles", "p10nom": "Bullet journal 2027", "p10acc": "Un bullet journal à colorier et un agenda pour toute l'année, en trois versions.", "p10fmt": "3 PDF de 135 pages · A5", "p10prix": "12,90 €", "p10alt": "Bullet journal 2027", "rpdf": "Les PDF à imprimer", "rapp": "Les applications"}, en: {"p12nom": "2027 moon poster", "p12acc": "Every moon of 2027 on a single poster, day by day. PDF in French.", "p12fmt": "1 page A4 or A3 · PDF", "p12prix": "3.90 €", "p12alt": "2027 moon poster", "p13nom": "My reading kit", "p13acc": "A bookshelf to colour, your reading pile, book sheets and a tournament of your reads. PDF in French.", "p13fmt": "9 A5 pages · PDF", "p13prix": "4.90 €", "p13alt": "My reading kit", "p14nom": "My grimoire kit", "p14acc": "An apothecary and stones to colour, your herbarium, potions and correspondences. PDF in French.", "p14fmt": "9 A5 pages · PDF", "p14prix": "4.90 €", "p14alt": "My grimoire kit", "p15nom": "My tracking kit", "p15acc": "Habits, sleep, energy, mood and small wins, to colour day by day. PDF in French.", "p15fmt": "10 A5 pages · PDF", "p15prix": "4.90 €", "p15alt": "My tracking kit", "p11nom": "Gentle cleaning planner", "p11acc": "Do what you can, with the energy you have: printable pages to look after your home without guilt. PDF in French.", "p11fmt": "8 A4 pages · PDF", "p11prix": "4.90 €", "p11alt": "Gentle cleaning planner", "h1": "The night market", "sous": "Pick a crate and it spills onto the tablecloth. Your PDF arrives by email right after you buy.", "btn": "See details →", "retour": "← Back to home", "abo": "✨ <strong>Coin Mystique subscribers<\/strong>: 20&nbsp;% off the shop, applied automatically when you are logged in.", "livraison": "<span class=\"script\">How it works<\/span>You pay on app.lachouettecosy.com, then receive an email with the download link (valid for 7&nbsp;days). PDFs are for you to print at home, for personal use.", "cta": "Enter the shop →", "goodies": "Looking for mugs, t-shirts and tote bags instead? <a href=\"https://la-chouette-cosy.tpopsite.com/\">The owl goodies<\/a>.", "pied": "🦉 La Chouette Cosy — <a href=\"/\">Back to home<\/a><div class=\"footer-social\"><a href=\"https://www.instagram.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">📷 Instagram<\/a><a href=\"https://www.tiktok.com/@coincosymystique\" target=\"_blank\" rel=\"noopener\">🎵 TikTok<\/a><a href=\"https://www.pinterest.com/Lachouettecosypointcom/\" target=\"_blank\" rel=\"noopener\">📌 Pinterest<\/a><a href=\"https://www.facebook.com/lachouettecosy/\" target=\"_blank\" rel=\"noopener\">👍 Facebook<\/a><a href=\"https://www.youtube.com/@LaChouetteCosy\" target=\"_blank\" rel=\"noopener\">▶️ YouTube<\/a><\/div>", "p0nom": "Lunar calendar 2027", "p0acc": "The moon for every day of 2027, month by month, with Paris time for each phase.", "p0fmt": "15 A4 pages · PDF", "p0prix": "4.90 €", "p0alt": "Lunar calendar 2027", "p1nom": "The wheel of the year 2027", "p1acc": "The eight festivals of the wheel of the year with their 2027 dates, and a journal page for each.", "p1fmt": "11 A4 pages · PDF", "p1prix": "4.90 €", "p1alt": "The wheel of the year 2027", "p2nom": "Tarot de Marseille infographic", "p2acc": "All 78 cards of the Tarot de Marseille on 5 pages, with spreads and the owl spread.", "p2fmt": "5 A4 pages · PDF", "p2prix": "6.90 €", "p2alt": "Tarot de Marseille infographic", "p3nom": "Rider-Waite-Smith tarot infographic", "p3acc": "All 78 Rider-Waite-Smith cards on 5 pages, with spreads, symbols and the owl spread.", "p3fmt": "5 A4 pages · PDF", "p3prix": "6.90 €", "p3alt": "Rider-Waite-Smith tarot infographic", "p4nom": "Duo pack: Marseille and Rider-Waite-Smith", "p4acc": "Both infographics, plus a one-page bonus to switch from one deck to the other.", "p4fmt": "3 PDFs · save €1.90", "p4prix": "11.90 €", "p4alt": "Duo pack: Marseille and Rider-Waite-Smith", "p5nom": "Runes infographic", "p5acc": "The 24 runes of the Elder Futhark on 5 A4 pages: meaning, element, and what the rune says reversed.", "p5fmt": "5 A4 pages · PDF", "p5prix": "5.90 €", "p5alt": "Runes infographic", "p6nom": "Guide to stones", "p6acc": "93 stones sorted by intention, with keywords, chakras, hardness and care.", "p6fmt": "9 A4 pages · PDF", "p6prix": "8.90 €", "p6alt": "Guide to stones", "p7nom": "Full moon journal 2027", "p7acc": "Twelve cycles, from new moon to full moon, to sow, observe, let go and give thanks.", "p7fmt": "29 A4 pages · PDF", "p7prix": "7.90 €", "p7alt": "Full moon journal 2027", "p8nom": "Poster of the 4 houses", "p8acc": "The owl watches over four houses: Souffle, Braise, Onde, Racine. Which one awaits you?", "p8fmt": "1 A4 page · PDF", "p8prix": "4.90 €", "p8alt": "Poster of the 4 houses", "p9nom": "Visual guide to essential oils", "p9acc": "10 essential oils as illustrated cards: mood, time of day, matching stone and plant, precautions.", "p9fmt": "12 A4 pages · PDF", "p9prix": "6.90 €", "p9alt": "Visual guide to essential oils", "p10nom": "2027 bullet journal", "p10acc": "A colouring bullet journal and a planner for the whole year, in three versions.", "p10fmt": "3 PDFs of 135 pages · A5", "p10prix": "12.90 €", "p10alt": "2027 bullet journal", "rpdf": "Printable PDFs", "rapp": "Apps"} };
     var lang = 'fr';
     try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'fr'; } catch (e) {}
     function appliquerTraductions() {
@@ -497,5 +555,30 @@
   </script>
   <script src="/saisons.js"></script>
   <script src="https://app.lachouettecosy.com/api/annonces/widget" defer></script>
+  <script>
+    // Le marché : on choisit une cagette, ses PDF s'étalent sur la nappe. Sans JavaScript, tout reste visible.
+    (function () {
+      var etals = document.getElementById('etals'), nappe = document.getElementById('nappe');
+      var cagettes = etals.querySelectorAll('.cagette'), cartes = nappe.querySelectorAll('.prod');
+      function choisir(k) {
+        cagettes.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.cag === k); });
+        cartes.forEach(function (c) { c.hidden = c.dataset.cag !== k; });
+      }
+      function traduire() {
+        var l = document.documentElement.lang === 'en' ? 'en' : 'fr';
+        etals.querySelectorAll('.ardoise').forEach(function (a) { a.textContent = a.dataset[l]; });
+      }
+      cagettes.forEach(function (c) {
+        c.addEventListener('click', function () {
+          choisir(c.dataset.cag);
+          if (nappe.getBoundingClientRect().top > window.innerHeight - 200) nappe.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      document.querySelectorAll('#lang-toggle button').forEach(function (b) { b.addEventListener('click', traduire); });
+      etals.hidden = false;
+      choisir('lune');
+      traduire();
+    })();
+  </script>
 </body>
 </html>
